@@ -1549,7 +1549,7 @@
 		)
 		(uuid "c7bce336-f724-44d2-bf07-03e30fcf582d")
 	)
-	(text "K=5 to 10"
+	(text "K=5 to 15"
 		(exclude_from_sim no)
 		(at 224.155 86.36 0)
 		(effects
@@ -4400,7 +4400,7 @@
 				)
 			)
 		)
-		(property "Value" "R_TRIM_50K"
+		(property "Value" "R_TRIM_100K"
 			(at 241.935 92.71 90)
 			(effects
 				(font

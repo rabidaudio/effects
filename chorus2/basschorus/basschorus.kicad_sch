@@ -3438,6 +3438,17 @@
 		)
 		(uuid "57b309a1-1766-4c37-820b-be86569b8351")
 	)
+	(text "TO TEST:\n- power supply noise\n- necessary component tolerances\n- trim pots to proper values\n- clock/alias noise rejection\n- compressor correctness, tone\n\nCleanup:\n- remove unnecessary trimpots\n- remove test points\n- SMD parts\n- through hole jacks/switches\n- connector cable for daughter board"
+		(exclude_from_sim no)
+		(at 26.035 178.435 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5ac49d01-844b-432c-8849-04fe5ee42406")
+	)
 	(text "TODO:reconnect"
 		(exclude_from_sim no)
 		(at 20.955 113.03 0)
