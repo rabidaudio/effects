@@ -6068,7 +6068,7 @@
 				)
 			)
 		)
-		(property "Footprint" "_effects_shared_footprints:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical"
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles"
 			(at 62.23 38.1 0)
 			(effects
 				(font
@@ -6338,7 +6338,7 @@
 				)
 			)
 		)
-		(property "Footprint" "_effects_shared_footprints:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical"
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles"
 			(at 116.84 55.245 0)
 			(effects
 				(font
@@ -6982,7 +6982,7 @@
 				)
 			)
 		)
-		(property "Footprint" "_effects_shared_footprints:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical"
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles"
 			(at 77.47 45.72 0)
 			(effects
 				(font
@@ -7052,7 +7052,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Vishay_T73YP_Vertical"
 			(at 44.45 43.18 0)
 			(effects
 				(font
@@ -7365,7 +7365,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 94.3102 56.515 0)
 			(effects
 				(font
@@ -8484,7 +8484,7 @@
 				)
 			)
 		)
-		(property "Value" "R_BLEND_B100K"
+		(property "Value" "R_MIX_B100K"
 			(at 234.95 77.47 90)
 			(effects
 				(font
@@ -8492,7 +8492,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical_CircularHoles"
 			(at 234.95 71.12 0)
 			(effects
 				(font
@@ -9046,7 +9046,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "BCTRL"
 			(at 168.402 145.288 0)
 			(effects
 				(font
@@ -9055,7 +9055,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch2.54mm_Drill1.3mm"
 			(at 172.72 146.05 0)
 			(effects
 				(font
@@ -9246,7 +9246,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "ACTRL"
 			(at 157.607 44.958 0)
 			(effects
 				(font
@@ -9255,7 +9255,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch2.54mm_Drill1.3mm"
 			(at 161.925 45.72 0)
 			(effects
 				(font
@@ -9693,7 +9693,7 @@
 				)
 			)
 		)
-		(property "Value" "R_BLEND_B100K"
+		(property "Value" "R_MIX_B100K"
 			(at 234.95 99.06 90)
 			(effects
 				(font
@@ -9701,7 +9701,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical_CircularHoles"
 			(at 234.95 92.71 0)
 			(effects
 				(font

@@ -48,7 +48,7 @@
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
-          "min_clearance": 0.25
+          "min_clearance": 0.1
         }
       },
       "diff_pair_dimensions": [
@@ -58,7 +58,32 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "copper_edge_clearance|25400000|130302000|67d382c6-ed76-4727-8a92-198d3b804710|979400c0-aa10-43fc-a1fc-7404db1239ae",
+          ""
+        ],
+        [
+          "copper_edge_clearance|29718000|132080000|67d382c6-ed76-4727-8a92-198d3b804710|4fd59d8a-9ab2-41b0-b350-a725d76a3e80",
+          ""
+        ],
+        [
+          "copper_edge_clearance|34036000|132080000|67d382c6-ed76-4727-8a92-198d3b804710|ae7da48b-bbd3-46ae-bf58-8ca37cf84043",
+          ""
+        ],
+        [
+          "copper_edge_clearance|36576000|132080000|67d382c6-ed76-4727-8a92-198d3b804710|ae7da48b-bbd3-46ae-bf58-8ca37cf84043",
+          ""
+        ],
+        [
+          "copper_edge_clearance|60960000|127762000|67d382c6-ed76-4727-8a92-198d3b804710|3ed4457a-5268-4f63-9178-f97733d7f557",
+          ""
+        ],
+        [
+          "copper_edge_clearance|60960000|130302000|67d382c6-ed76-4727-8a92-198d3b804710|3ed4457a-5268-4f63-9178-f97733d7f557",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },

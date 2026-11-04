@@ -1708,7 +1708,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:LM317_TO-220"
+		(symbol "Regulator_Linear:LM317_SOT-223"
 			(pin_names
 				(offset 0.254)
 			)
@@ -1723,7 +1723,7 @@
 					)
 				)
 			)
-			(property "Value" "LM317_TO-220"
+			(property "Value" "LM317_SOT-223"
 				(at 0 3.175 0)
 				(effects
 					(font
@@ -1732,7 +1732,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
 				(at 0 6.35 0)
 				(effects
 					(font
@@ -1751,7 +1751,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "1.5A 35V Adjustable Linear Regulator, TO-220"
+			(property "Description" "1.5A 35V Adjustable Linear Regulator, SOT-223"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1769,7 +1769,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TO?220*"
+			(property "ki_fp_filters" "SOT?223*TabPin2*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1778,7 +1778,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "LM317_TO-220_0_1"
+			(symbol "LM317_SOT-223_0_1"
 				(rectangle
 					(start -5.08 1.905)
 					(end 5.08 -5.08)
@@ -1791,7 +1791,7 @@
 					)
 				)
 			)
-			(symbol "LM317_TO-220_1_1"
+			(symbol "LM317_SOT-223_1_1"
 				(pin power_in line
 					(at -7.62 0 0)
 					(length 2.54)
@@ -1849,7 +1849,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:LM337_TO220"
+		(symbol "Regulator_Linear:LM337_SOT223"
 			(pin_names
 				(offset 0.254)
 			)
@@ -1864,7 +1864,7 @@
 					)
 				)
 			)
-			(property "Value" "LM337_TO220"
+			(property "Value" "LM337_SOT223"
 				(at 0 -3.175 0)
 				(effects
 					(font
@@ -1873,7 +1873,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
 				(at 0 -5.08 0)
 				(effects
 					(font
@@ -1892,7 +1892,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Negative 1.5A 35V Adjustable Linear Regulator, TO-220"
+			(property "Description" "Negative 1A 35V Adjustable Linear Regulator, SOT-223"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1901,7 +1901,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "Adjustable Voltage Regulator 1.5A Negative"
+			(property "ki_keywords" "Adjustable Voltage Regulator 1A Negative"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1910,7 +1910,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TO?220*"
+			(property "ki_fp_filters" "SOT?223*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1919,7 +1919,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "LM337_TO220_0_1"
+			(symbol "LM337_SOT223_0_1"
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -1.905)
@@ -1932,7 +1932,7 @@
 					)
 				)
 			)
-			(symbol "LM337_TO220_1_1"
+			(symbol "LM337_SOT223_1_1"
 				(pin power_in line
 					(at -7.62 0 0)
 					(length 2.54)
@@ -3447,6 +3447,12 @@
 		(uuid "15fd2ca1-d1e1-4217-98e0-92ec69245ece")
 	)
 	(junction
+		(at 151.13 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "176503d7-ce09-4498-81b6-c39fe76ba425")
+	)
+	(junction
 		(at 76.2 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3469,6 +3475,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "42ce8f54-b017-4d52-a273-439342730d41")
+	)
+	(junction
+		(at 161.29 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "43937b46-e048-4241-9819-a33836d1a36e")
 	)
 	(junction
 		(at 36.83 39.37)
@@ -3565,12 +3577,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9b772385-edf3-4f65-a00a-abe29f36936a")
-	)
-	(junction
-		(at 161.29 144.78)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b0395d9a-283b-43c9-a3af-045eaa2b934c")
 	)
 	(junction
 		(at 204.47 124.46)
@@ -3834,6 +3840,16 @@
 	)
 	(wire
 		(pts
+			(xy 165.1 73.66) (xy 165.1 78.105)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19a8b05f-f52c-465f-b2e0-6b433f8db156")
+	)
+	(wire
+		(pts
 			(xy 36.83 39.37) (xy 36.83 36.83)
 		)
 		(stroke
@@ -3881,6 +3897,16 @@
 			(type default)
 		)
 		(uuid "20d25b0f-5c6e-45b9-9e04-9873234ac92d")
+	)
+	(wire
+		(pts
+			(xy 161.29 153.67) (xy 161.29 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20f4d1f4-1666-4a87-bcd1-0f4ca47e58b3")
 	)
 	(wire
 		(pts
@@ -4114,7 +4140,7 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 175.26) (xy 161.29 144.78)
+			(xy 161.29 137.16) (xy 161.29 153.67)
 		)
 		(stroke
 			(width 0)
@@ -4504,16 +4530,6 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 144.78) (xy 161.29 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "789fc0db-dc5c-4767-86f4-9fc972c4024e")
-	)
-	(wire
-		(pts
 			(xy 199.39 142.24) (xy 199.39 146.05)
 		)
 		(stroke
@@ -4704,6 +4720,16 @@
 	)
 	(wire
 		(pts
+			(xy 151.13 154.94) (xy 157.48 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97466183-3de4-4679-9aa5-b0c38ec81ce4")
+	)
+	(wire
+		(pts
 			(xy 199.39 130.81) (xy 199.39 134.62)
 		)
 		(stroke
@@ -4711,16 +4737,6 @@
 			(type default)
 		)
 		(uuid "9a3b41b9-1c92-4713-af0f-095d725a9c0d")
-	)
-	(wire
-		(pts
-			(xy 161.29 144.78) (xy 161.29 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9ceb36eb-68d5-4fa5-8f8a-2804830d3ec0")
 	)
 	(wire
 		(pts
@@ -5214,7 +5230,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 154.94) (xy 157.48 154.94)
+			(xy 146.05 154.94) (xy 151.13 154.94)
 		)
 		(stroke
 			(width 0)
@@ -5501,8 +5517,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "034603fd-5001-4608-894a-35d1b13408ee")
 		(property "Reference" "RV3"
 			(at 252.984 130.556 0)
@@ -5573,8 +5589,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "03ef42ba-4564-4daa-b0eb-c585c1d45459")
 		(property "Reference" "#PWR04"
@@ -5639,8 +5655,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "0bcd66b6-bfba-42a8-b96f-af511fabe954")
 		(property "Reference" "R7"
 			(at 188.976 133.096 90)
@@ -5838,8 +5854,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "1297842d-be3b-4813-a635-1aad37bb93aa")
 		(property "Reference" "#PWR05"
@@ -5904,8 +5920,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "1487c20b-38dc-4cb5-84a8-56350b97a4c2")
 		(property "Reference" "#PWR015"
@@ -6040,8 +6056,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "18d2ee25-1285-48b5-ae09-264fe4bdbf8c")
 		(property "Reference" "TP1"
 			(at 90.932 114.808 0)
@@ -6106,8 +6122,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "193308dd-8033-4f7c-b6f6-02836c52d5de")
 		(property "Reference" "R3"
@@ -6243,8 +6259,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "211eff97-a2bd-4d58-8bad-bc69280fe8df")
 		(property "Reference" "RV2"
 			(at 196.85 125.7301 0)
@@ -6315,8 +6331,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "27609640-b6a6-4d88-9a2d-5dcbcd027e2d")
 		(property "Reference" "R2"
@@ -6378,7 +6394,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:LM337_TO220")
+		(lib_id "Regulator_Linear:LM337_SOT223")
 		(at 250.19 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6395,7 +6411,7 @@
 				)
 			)
 		)
-		(property "Value" "LM337_TO220"
+		(property "Value" "LM337"
 			(at 250.19 67.31 0)
 			(effects
 				(font
@@ -6403,7 +6419,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
 			(at 250.19 66.04 0)
 			(effects
 				(font
@@ -6422,7 +6438,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Negative 1.5A 35V Adjustable Linear Regulator, TO-220"
+		(property "Description" "Negative 1A 35V Adjustable Linear Regulator, SOT-223"
 			(at 250.19 60.96 0)
 			(effects
 				(font
@@ -6455,8 +6471,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "31f26c8a-9d7e-43c1-89bf-a497c86dae5c")
 		(property "Reference" "R10"
@@ -6525,8 +6541,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "31fc5d6b-27c8-4953-890f-225059d1f56c")
 		(property "Reference" "Q1"
@@ -6671,8 +6687,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "40f0e9b5-9f66-4af9-855e-46c484b569ed")
 		(property "Reference" "#PWR021"
@@ -6737,8 +6753,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "43afbb8d-c364-4422-a122-7205872fa1e5")
 		(property "Reference" "C10"
 			(at 212.344 118.11 90)
@@ -6804,8 +6820,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "49508fce-3eed-41f5-baa2-20f453ac89f0")
 		(property "Reference" "R4"
 			(at 80.518 120.142 90)
@@ -6871,8 +6887,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "4b745075-7e9d-4fdc-9a1b-b474545103c4")
 		(property "Reference" "D1"
@@ -6950,8 +6966,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "4e91687f-0728-4fb0-a653-9526f2c0f91f")
 		(property "Reference" "R11"
@@ -7020,8 +7036,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "525a26c1-7566-44fe-b0b5-7b35f127f908")
 		(property "Reference" "C2"
 			(at 81.28 108.204 90)
@@ -7088,8 +7104,8 @@
 		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "52e4b331-89e0-41e0-8166-16683652b649")
 		(property "Reference" "SW1"
 			(at 86.36 52.07 0)
@@ -7172,6 +7188,72 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 165.1 78.105 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "56f0e318-735a-4bf0-ad7a-7bb95cfa1cec")
+		(property "Reference" "#PWR047"
+			(at 165.1 84.455 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.1 83.185 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 78.105 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 78.105 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 165.1 78.105 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a7c9870b-a218-4ab5-a293-01f4e59dbc83")
+		)
+		(instances
+			(project "dynafuzz"
+				(path "/b401260a-0de9-4b23-a692-63e5f9163375"
+					(reference "#PWR047")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 175.26 52.07 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7242,8 +7324,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "5f7764ab-7be0-4bda-9a8b-36263b1df358")
 		(property "Reference" "#PWR017"
@@ -7303,13 +7385,79 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 87.63 107.95 0)
+		(lib_id "Connector:TestPoint")
+		(at 165.1 73.66 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(uuid "642ccfda-629d-4425-acdb-ecdd68ae60b2")
+		(property "Reference" "TP14"
+			(at 165.862 70.358 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.862 72.898 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch2.54mm_Drill1.3mm"
+			(at 170.18 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 170.18 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 165.1 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "38c77ada-3677-4167-bcce-190753f9f14b")
+		)
+		(instances
+			(project "dynafuzz"
+				(path "/b401260a-0de9-4b23-a692-63e5f9163375"
+					(reference "TP14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 87.63 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "682a9b83-034b-41b6-9522-d3aeb243aa01")
 		(property "Reference" "R5"
@@ -7378,8 +7526,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "68ab90bb-a0ff-40c1-847f-3131126208bd")
 		(property "Reference" "R8"
 			(at 206.756 105.156 90)
@@ -7445,8 +7593,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "69f6050a-62c7-4aea-b19f-65b6804a75b2")
 		(property "Reference" "#PWR03"
@@ -7511,8 +7659,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "6bf96e4b-de73-4ab2-9bef-10137de00efa")
 		(property "Reference" "R12"
@@ -7581,8 +7729,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "702da87d-2235-4c1b-8329-b8b7ccd7c898")
 		(property "Reference" "#PWR06"
@@ -7648,8 +7796,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "73ebee90-5b66-4c20-bd5c-176ee051ce81")
 		(property "Reference" "RV1"
 			(at 196.85 110.4901 0)
@@ -7785,6 +7933,72 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 153.67 144.78 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "76f146e4-bce9-455d-8ab3-02549f284aaf")
+		(property "Reference" "TP11"
+			(at 150.368 144.018 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TRIG"
+			(at 152.908 144.018 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch2.54mm_Drill1.3mm"
+			(at 153.67 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 153.67 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 153.67 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f23ebf73-d68d-4a0d-9305-37a3b5c9571c")
+		)
+		(instances
+			(project "dynafuzz"
+				(path "/b401260a-0de9-4b23-a692-63e5f9163375"
+					(reference "TP11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:-9V")
 		(at 237.49 64.77 180)
 		(unit 1)
@@ -7856,8 +8070,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "7ef33853-08ae-4476-a382-48075b2c4054")
 		(property "Reference" "#PWR07"
@@ -8004,7 +8218,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "OUT"
 			(at 174.752 117.348 0)
 			(effects
 				(font
@@ -8013,7 +8227,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch2.54mm_Drill1.3mm"
 			(at 179.07 118.11 0)
 			(effects
 				(font
@@ -8058,8 +8272,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "8af6d665-f1b8-4116-ad1d-ff485d0c88ad")
 		(property "Reference" "C3"
@@ -8126,8 +8340,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "8b784f69-a068-4b66-be6a-76d425198561")
 		(property "Reference" "SW1"
 			(at 107.95 52.07 0)
@@ -8280,8 +8494,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "8ddaf0f7-60fb-489c-b85b-b6943a9ee715")
 		(property "Reference" "C8"
 			(at 193.04 138.43 90)
@@ -8347,8 +8561,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "8e44dac2-2b32-44c8-8a99-dea4750d2538")
 		(property "Reference" "#PWR018"
@@ -8769,8 +8983,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "9c17a7b9-8028-4032-adcb-25548554b003")
 		(property "Reference" "R6"
@@ -8839,8 +9053,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "9ed183dd-d3b1-4d13-b9be-64c79ddf5aec")
 		(property "Reference" "#PWR024"
@@ -8971,8 +9185,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "a62a89c6-aba0-4d33-9908-d44527629b18")
 		(property "Reference" "R9"
 			(at 226.568 113.03 0)
@@ -9039,8 +9253,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "a84b554c-516c-40fa-a6ec-6cc00ed435cc")
 		(property "Reference" "J2"
 			(at 46.355 27.94 0)
@@ -9119,8 +9333,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "a925d4b3-535e-45e2-9f4e-00da7fbe873f")
 		(property "Reference" "J4"
 			(at 76.2 63.754 0)
@@ -9200,8 +9414,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "aa81a7b6-16df-4f59-beb5-bf8cda21e0e5")
 		(property "Reference" "TP4"
 			(at 236.982 114.808 0)
@@ -9332,8 +9546,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "ac9d5840-5f5f-4b04-a089-540a850a5ec4")
 		(property "Reference" "#PWR013"
@@ -9398,8 +9612,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b45077d0-d2cf-4481-b128-e1af3b1aa0ea")
 		(property "Reference" "#PWR02"
@@ -9464,8 +9678,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b58c5b28-def4-4f2d-826a-901c4bf0ce4c")
 		(property "Reference" "#PWR01"
@@ -9519,6 +9733,72 @@
 			(project "dynafuzz"
 				(path "/b401260a-0de9-4b23-a692-63e5f9163375"
 					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 161.29 153.67 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b7b7f505-7fd9-423d-98ec-3a6fc7d601dd")
+		(property "Reference" "TP13"
+			(at 164.592 154.432 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SIGB"
+			(at 162.052 154.432 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch2.54mm_Drill1.3mm"
+			(at 161.29 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 161.29 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 161.29 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f02a60e9-0a67-434f-9b5d-fbc760a22b24")
+		)
+		(instances
+			(project "dynafuzz"
+				(path "/b401260a-0de9-4b23-a692-63e5f9163375"
+					(reference "TP13")
 					(unit 1)
 				)
 			)
@@ -9596,8 +9876,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "bf4bea82-a36e-453f-a373-d04068f6dfc1")
 		(property "Reference" "R1"
@@ -9609,7 +9889,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "3.3k"
+		(property "Value" "10k"
 			(at 25.4 81.2799 0)
 			(effects
 				(font
@@ -9666,8 +9946,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "c525c191-3cc8-4989-908d-d00db17e14dc")
 		(property "Reference" "C1"
@@ -9734,8 +10014,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "c79842c2-398d-4701-b0d3-5eaeb2850fc9")
 		(property "Reference" "C13"
@@ -9868,8 +10148,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "cb3fae6f-0d73-4b08-8f80-f1ec0c15a0b7")
 		(property "Reference" "C6"
 			(at 186.69 113.284 90)
@@ -9930,7 +10210,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:LM317_TO-220")
+		(lib_id "Regulator_Linear:LM317_SOT-223")
 		(at 250.19 22.86 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9947,7 +10227,7 @@
 				)
 			)
 		)
-		(property "Value" "LM317_TO-220"
+		(property "Value" "LM317"
 			(at 250.19 19.05 0)
 			(effects
 				(font
@@ -9955,7 +10235,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
 			(at 250.19 16.51 0)
 			(effects
 				(font
@@ -9974,7 +10254,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "1.5A 35V Adjustable Linear Regulator, TO-220"
+		(property "Description" "1.5A 35V Adjustable Linear Regulator, SOT-223"
 			(at 250.19 22.86 0)
 			(effects
 				(font
@@ -10002,13 +10282,79 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+9V")
-		(at 233.68 101.6 0)
+		(lib_id "Connector:TestPoint")
+		(at 151.13 154.94 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(uuid "d2fad0a0-1385-4e71-b75f-b862f1be7a4c")
+		(property "Reference" "TP12"
+			(at 151.892 151.638 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SIGA"
+			(at 151.892 154.178 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch2.54mm_Drill1.3mm"
+			(at 156.21 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 156.21 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 151.13 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4d14f98b-8f43-41cb-8489-248cffe6b708")
+		)
+		(instances
+			(project "dynafuzz"
+				(path "/b401260a-0de9-4b23-a692-63e5f9163375"
+					(reference "TP12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+9V")
+		(at 233.68 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "d3fa30d1-553a-4812-aed3-b6280391d571")
 		(property "Reference" "#PWR020"
@@ -10143,8 +10489,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "d90c0968-fb60-4503-b351-0aaf9a7a21d6")
 		(property "Reference" "TP3"
 			(at 205.232 121.158 0)
@@ -10209,8 +10555,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "da11621c-f56b-40a9-94a8-3201b3d99bfa")
 		(property "Reference" "Q2"
@@ -10355,8 +10701,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "e80643db-8aae-4f79-b4e6-098b8c2301ea")
 		(property "Reference" "J3"
 			(at 62.992 63.5 0)
@@ -10436,8 +10782,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "e8746711-5739-4e27-b883-179b600c0248")
 		(property "Reference" "J1"
@@ -10517,8 +10863,8 @@
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "f33d47b9-b6c3-412d-8e0e-4f3e9cdcc754")
 		(property "Reference" "SW1"
 			(at 122.936 51.562 0)
@@ -10744,8 +11090,8 @@
 		(size 25.4 15.24)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
@@ -10806,8 +11152,8 @@
 		(size 25.4 15.24)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
