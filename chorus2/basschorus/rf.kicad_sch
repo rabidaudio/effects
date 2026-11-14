@@ -1819,15 +1819,15 @@
 	(symbol
 		(lib_id "Amplifier_Operational:TL074")
 		(at 187.325 84.455 0)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3117da03-0a36-4782-b699-4842fd372df0")
 		(property "Reference" "U2"
-			(at 187.325 74.295 0)
+			(at 187.325 94.615 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1835,7 +1835,7 @@
 			)
 		)
 		(property "Value" "TL074"
-			(at 187.325 76.835 0)
+			(at 187.325 92.075 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1843,7 +1843,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
-			(at 186.055 81.915 0)
+			(at 186.055 86.995 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1852,7 +1852,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
-			(at 188.595 79.375 0)
+			(at 188.595 89.535 0)
 			(effects
 				(font
 					(size 1.27 1.27)

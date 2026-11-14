@@ -985,170 +985,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R_Potentiometer_Trim"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "RV"
-				(at -4.445 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "R_Potentiometer_Trim"
-				(at -2.54 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Trim-potentiometer"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "resistor variable trimpot trimmer"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "Potentiometer*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "R_Potentiometer_Trim_0_1"
-				(rectangle
-					(start 1.016 2.54)
-					(end -1.016 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.524 0.762) (xy 1.524 -0.762)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 0) (xy 1.524 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_Potentiometer_Trim_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 1.27)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "power:GND"
 			(power)
 			(pin_numbers
@@ -1251,6 +1087,16 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "non-inverting"
+		(exclude_from_sim no)
+		(at 111.125 79.375 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "488124a8-15a8-4699-8ce0-31249aa9012a")
+	)
 	(text "Diff amp, subtracting BP signal\nfrom original signal to get notch signal"
 		(exclude_from_sim no)
 		(at 210.82 128.27 0)
@@ -1284,6 +1130,16 @@
 		)
 		(uuid "a54c6357-bf4f-4cff-b501-c2b64217f2a0")
 	)
+	(text "non-inverting"
+		(exclude_from_sim no)
+		(at 179.705 60.325 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "b10c9475-4caf-4116-b996-feb3f34d4595")
+	)
 	(text "from .core import db\n\ntone_splitter_hp = filters.sallen_key_hp()\n# An adjustable sub-butterworth filter (Q=0.5)\n# with a cutoff from ~10Hz to ~1kHz\n\n# 1kHz\n# tone_splitter_hp.realize(c1=\"150n\", c2=\"150n\", r3=\"1k\", r4=\"1k\")\n# 100Hz\ntone_splitter_hp.realize(c1=\"150n\", c2=\"150n\", r3=\"11k\", r4=\"11k\")\n# 10Hz\n# tone_splitter_hp.realize(c1=\"150n\", c2=\"150n\", r3=\"101k\", r4=\"101k\")\n# tone_splitter_hp.plot_bode()\ndb(np.abs(tone_splitter_hp.evaluate(10)))\ndb(np.abs(tone_splitter_hp.evaluate(100)))\ndb(np.abs(tone_splitter_hp.evaluate(1000)))\n\n# upper bound of bandpass filter. fc=3.162kHz, Q=0.707 (butterworth)\ntone_splitter_lp = filters.sallen_key_lp()\ntone_splitter_lp.realize(r1=\"9.1k\", r2=\"5.6k\", c3=\"10n\", c4=\"4.7n\")\n# adjusted for less novel parts\ntone_splitter_lp.realize(r1=\"10k\", r2=\"5.6k\", c3=\"10n\", c4=\"4.7n\")\n# tone_splitter_lp.plot_bode()\ndb(np.abs(tone_splitter_lp.evaluate(3162))) # -3.2db\n\ntone_splitter = tone_splitter_hp.cascade(tone_splitter_lp)\ntone_stopband = db(np.abs(tone_splitter.evaluate(5_000))) # -9.3dB\n# tone_splitter.plot_bode()"
 		(exclude_from_sim no)
 		(at 16.51 133.985 0)
@@ -1294,12 +1150,6 @@
 			(justify left top)
 		)
 		(uuid "ea96dcec-09e8-46c6-ad1b-054c3ff8ed30")
-	)
-	(junction
-		(at 143.51 85.09)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "052775f2-97bd-4e33-9ac2-9ed632cd991d")
 	)
 	(junction
 		(at 71.12 82.55)
@@ -1517,16 +1367,6 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 80.01) (xy 143.51 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38b074d9-68f1-4cb8-89f9-2151dd5ebe50")
-	)
-	(wire
-		(pts
 			(xy 95.25 82.55) (xy 92.71 82.55)
 		)
 		(stroke
@@ -1544,16 +1384,6 @@
 			(type default)
 		)
 		(uuid "3cd74672-6686-4a27-83da-d2c2e80f3d0b")
-	)
-	(wire
-		(pts
-			(xy 138.43 81.28) (xy 138.43 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44ee90e4-2bc6-4ffe-a3ea-9dd435530976")
 	)
 	(wire
 		(pts
@@ -1637,16 +1467,6 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 85.09) (xy 143.51 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "724372b0-73b0-4bab-950b-d9e7464a63dd")
-	)
-	(wire
-		(pts
 			(xy 97.79 92.71) (xy 114.3 92.71)
 		)
 		(stroke
@@ -1654,16 +1474,6 @@
 			(type default)
 		)
 		(uuid "7c4af162-2dfa-4efc-bbd5-328c26477e29")
-	)
-	(wire
-		(pts
-			(xy 134.62 85.09) (xy 132.08 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7cbc8ea8-5ce0-4492-a5bc-17f11366bb53")
 	)
 	(wire
 		(pts
@@ -1697,7 +1507,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 85.09) (xy 121.92 85.09)
+			(xy 121.92 85.09) (xy 126.365 85.09)
 		)
 		(stroke
 			(width 0)
@@ -1784,6 +1594,16 @@
 			(type default)
 		)
 		(uuid "ae9ea7ec-b289-4fe4-a890-94b8fbee9ad6")
+	)
+	(wire
+		(pts
+			(xy 133.985 85.09) (xy 135.89 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9265fbe-594a-4677-a56c-c9cce66eb1f3")
 	)
 	(wire
 		(pts
@@ -1894,16 +1714,6 @@
 			(type default)
 		)
 		(uuid "d3e8f81a-9186-41e5-be8d-5eff1d6c01f5")
-	)
-	(wire
-		(pts
-			(xy 138.43 80.01) (xy 143.51 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d53e9c3e-9b26-4591-9395-d07fc5c4a497")
 	)
 	(wire
 		(pts
@@ -2354,7 +2164,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 128.27 85.09 270)
+		(at 139.7 85.09 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2362,15 +2172,15 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-000062b5f142")
 		(property "Reference" "R35"
-			(at 128.27 79.8322 90)
+			(at 139.7 79.8322 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "1K"
-			(at 128.27 82.1436 90)
+		(property "Value" "9.1k"
+			(at 139.7 82.1436 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2378,7 +2188,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical"
-			(at 128.27 83.312 90)
+			(at 139.7 83.312 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2387,7 +2197,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 128.27 85.09 0)
+			(at 139.7 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2396,7 +2206,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 128.27 85.09 0)
+			(at 139.7 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2830,7 +2640,6 @@
 	(symbol
 		(lib_id "Amplifier_Operational:TL074")
 		(at 177.8 87.63 0)
-		(mirror x)
 		(unit 4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2838,7 +2647,7 @@
 		(dnp no)
 		(uuid "3c18a455-dcd5-4351-9675-99ca875a06eb")
 		(property "Reference" "U1"
-			(at 177.8 96.9518 0)
+			(at 177.8 78.3082 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2846,7 +2655,7 @@
 			)
 		)
 		(property "Value" "TL074"
-			(at 177.8 94.6404 0)
+			(at 177.8 80.6196 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2854,7 +2663,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
-			(at 176.53 90.17 0)
+			(at 176.53 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2863,7 +2672,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
-			(at 179.07 92.71 0)
+			(at 179.07 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3027,6 +2836,72 @@
 			(project "basschorus"
 				(path "/7f3b4bac-3b2a-4af0-92ae-ccc3fcedc393/266c062e-3d0a-4a44-9ad1-7a160f1a9b37"
 					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 130.175 85.09 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "61f43322-662f-461b-bf11-4152c4fa7cda")
+		(property "Reference" "C37"
+			(at 130.175 78.6892 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 130.175 81.0006 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm"
+			(at 126.365 86.0552 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 130.175 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 130.175 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "58594243-8ca4-4ed9-b052-e327fba064f6")
+		)
+		(pin "2"
+			(uuid "f84a6df5-41e7-4466-87ad-3991876c0920")
+		)
+		(instances
+			(project "basschorus"
+				(path "/7f3b4bac-3b2a-4af0-92ae-ccc3fcedc393/266c062e-3d0a-4a44-9ad1-7a160f1a9b37"
+					(reference "C37")
 					(unit 1)
 				)
 			)
@@ -3507,77 +3382,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_Trim")
-		(at 138.43 85.09 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c4d8c65d-ea94-4a49-a24e-b431388688a3")
-		(property "Reference" "RV7"
-			(at 138.43 88.011 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "R_TRIM_10K"
-			(at 138.43 90.3224 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Vishay_T73YP_Vertical"
-			(at 138.43 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 138.43 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 138.43 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cc16d533-2a1a-477f-978f-2ba269d1a441")
-		)
-		(pin "2"
-			(uuid "6d39f9ec-1849-4de9-9773-b7ae9993658b")
-		)
-		(pin "3"
-			(uuid "f585f21a-8d71-4976-9ae9-200fca32157a")
-		)
-		(instances
-			(project "basschorus"
-				(path "/7f3b4bac-3b2a-4af0-92ae-ccc3fcedc393/266c062e-3d0a-4a44-9ad1-7a160f1a9b37"
-					(reference "RV7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Amplifier_Operational:TL074")
 		(at 215.9 113.03 0)
+		(mirror x)
 		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3585,7 +3392,7 @@
 		(dnp no)
 		(uuid "f5b684ef-17e8-4179-872a-6d8856079c1f")
 		(property "Reference" "U1"
-			(at 215.9 103.7082 0)
+			(at 215.9 122.3518 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3593,7 +3400,7 @@
 			)
 		)
 		(property "Value" "TL074"
-			(at 215.9 106.0196 0)
+			(at 215.9 120.0404 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3601,7 +3408,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
-			(at 214.63 110.49 0)
+			(at 214.63 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3610,7 +3417,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
-			(at 217.17 107.95 0)
+			(at 217.17 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)

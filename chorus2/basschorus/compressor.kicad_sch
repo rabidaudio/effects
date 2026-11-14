@@ -1509,6 +1509,16 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "TODO: good compressor settings depend greatly\non bass pickup output and also BDD.\nGuessing with the scope, I think an output amplitude\nof 16mVpp is reasonable, implying a necessary gain of 20"
+		(exclude_from_sim no)
+		(at 218.44 156.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "1c5207ed-db3b-457c-b914-fb4f75e7ed4e")
+	)
 	(text "1k to 3.3k imperically"
 		(exclude_from_sim no)
 		(at 159.385 102.235 90)
@@ -1608,6 +1618,12 @@
 		(uuid "5bc3e122-c8b8-4a5d-911d-d8e0d188610c")
 	)
 	(junction
+		(at 211.455 99.695)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7dd48e40-b387-49f2-b8f8-a1a8c4bab602")
+	)
+	(junction
 		(at 149.225 102.235)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1642,6 +1658,16 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fcfa89bf-0ffd-43d3-b0db-429d471129fd")
+	)
+	(wire
+		(pts
+			(xy 211.455 99.695) (xy 214.63 99.695)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "039eabc4-8bce-4ef1-85be-838054ab7cf8")
 	)
 	(wire
 		(pts
@@ -2175,7 +2201,7 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 99.695) (xy 214.63 99.695)
+			(xy 208.28 99.695) (xy 211.455 99.695)
 		)
 		(stroke
 			(width 0)
@@ -3602,7 +3628,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 197.485 99.695 180)
+		(at 211.455 99.695 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3611,7 +3637,7 @@
 		(fields_autoplaced yes)
 		(uuid "973f3f43-a094-4a39-a0da-c7cc13b2cc8b")
 		(property "Reference" "TP9"
-			(at 199.39 101.7269 0)
+			(at 213.36 101.7269 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3620,7 +3646,7 @@
 			)
 		)
 		(property "Value" "COUT"
-			(at 199.39 104.2669 0)
+			(at 213.36 104.2669 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3629,7 +3655,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_THTPad_2.5x2.5mm_Drill1.2mm"
-			(at 192.405 99.695 0)
+			(at 206.375 99.695 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3638,7 +3664,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 192.405 99.695 0)
+			(at 206.375 99.695 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3647,7 +3673,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 197.485 99.695 0)
+			(at 211.455 99.695 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4326,10 +4352,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ef80ba8a-409e-489b-a235-74bd23c2deae")
 		(property "Reference" "TP10"
-			(at 145.923 96.52 90)
+			(at 144.145 104.14 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4337,7 +4362,7 @@
 			)
 		)
 		(property "Value" "ENV"
-			(at 145.923 99.06 90)
+			(at 144.145 106.68 90)
 			(effects
 				(font
 					(size 1.27 1.27)
