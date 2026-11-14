@@ -1509,19 +1509,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "TODO: good compressor settings depend greatly\non bass pickup output and also BDD.\nGuessing with the scope, I think an output amplitude\nof 16mVpp is reasonable, implying a necessary gain of 20"
-		(exclude_from_sim no)
-		(at 218.44 156.21 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "1c5207ed-db3b-457c-b914-fb4f75e7ed4e")
-	)
 	(text "1k to 3.3k imperically"
 		(exclude_from_sim no)
-		(at 159.385 102.235 90)
+		(at 159.385 116.205 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1539,7 +1529,7 @@
 		)
 		(uuid "6aa48d5f-b60a-4716-9572-5cf3118fe1b9")
 	)
-	(text "passive: -30 dBu to -12 dBu (68mVpp to 552mVpp)\nactive:  -10 dBu to +4 dBu (693mVpp to3.4Vpp)\n\nBBD input: 120mV RMS = -16.198 dbU = 0.339 Vpp\n\nCompressor outputs ~45mVpp. Thus,\nInput gain: 500mVpp to 5Vpp -> 10x (then scaled down by compressor knob)\nMakeup gain: 45mVpp to 500mVpp -> 10x"
+	(text "passive: -30 dBu to -12 dBu (68mVpp to 552mVpp)\nactive:  -10 dBu to +4 dBu (693mVpp to 3.4Vpp)\n\nBBD input: 120mV RMS = -16.198 dbU = 0.339 Vpp\n\nCompressor outputs ~45mVpp. Thus,\nInput gain: 500mVpp to 5Vpp -> 10x (then scaled down by compressor knob)\nMakeup gain: 45mVpp to 500mVpp -> 10x"
 		(exclude_from_sim no)
 		(at 145.415 139.7 0)
 		(effects
@@ -1618,12 +1608,6 @@
 		(uuid "5bc3e122-c8b8-4a5d-911d-d8e0d188610c")
 	)
 	(junction
-		(at 211.455 99.695)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7dd48e40-b387-49f2-b8f8-a1a8c4bab602")
-	)
-	(junction
 		(at 149.225 102.235)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1642,12 +1626,6 @@
 		(uuid "b441b940-bc39-45a1-b446-368439cbcb03")
 	)
 	(junction
-		(at 97.79 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b939022b-917a-4134-8df0-59157971d44a")
-	)
-	(junction
 		(at 197.485 99.695)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1661,7 +1639,7 @@
 	)
 	(wire
 		(pts
-			(xy 211.455 99.695) (xy 214.63 99.695)
+			(xy 208.28 99.695) (xy 214.63 99.695)
 		)
 		(stroke
 			(width 0)
@@ -2198,16 +2176,6 @@
 			(type default)
 		)
 		(uuid "ddcfdda2-9a0b-476d-bd74-ffc755ec6e4c")
-	)
-	(wire
-		(pts
-			(xy 208.28 99.695) (xy 211.455 99.695)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dfc73233-a2a3-41fc-80ba-22e54fa85409")
 	)
 	(wire
 		(pts
@@ -3560,140 +3528,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 97.79 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "8ab422dc-b705-44b6-a08c-810f35b2870e")
-		(property "Reference" "TP7"
-			(at 100.33 71.6279 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CGAIN"
-			(at 100.33 74.1679 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_2.5x2.5mm_Drill1.2mm"
-			(at 102.87 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 102.87 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 97.79 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f6e2f9f0-c4f3-4295-b5d4-eba59efdb803")
-		)
-		(instances
-			(project "basschorus"
-				(path "/7f3b4bac-3b2a-4af0-92ae-ccc3fcedc393/33ab3349-f426-4332-ae70-9827b26539ee"
-					(reference "TP7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 211.455 99.695 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "973f3f43-a094-4a39-a0da-c7cc13b2cc8b")
-		(property "Reference" "TP9"
-			(at 213.36 101.7269 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "COUT"
-			(at 213.36 104.2669 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_2.5x2.5mm_Drill1.2mm"
-			(at 206.375 99.695 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 206.375 99.695 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 211.455 99.695 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f194955d-2874-49dd-bf5f-50d58bbad3ca")
-		)
-		(instances
-			(project "basschorus"
-				(path "/7f3b4bac-3b2a-4af0-92ae-ccc3fcedc393/33ab3349-f426-4332-ae70-9827b26539ee"
-					(reference "TP9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 167.005 93.345 0)
 		(unit 1)
@@ -3780,7 +3614,7 @@
 				)
 			)
 		)
-		(property "Value" "R_TRIM_10K"
+		(property "Value" "R_TRIM_5k"
 			(at 158.115 104.775 90)
 			(effects
 				(font
@@ -4339,70 +4173,6 @@
 			(project "basschorus"
 				(path "/7f3b4bac-3b2a-4af0-92ae-ccc3fcedc393/33ab3349-f426-4332-ae70-9827b26539ee"
 					(reference "#PWR071")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 149.225 102.235 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "ef80ba8a-409e-489b-a235-74bd23c2deae")
-		(property "Reference" "TP10"
-			(at 144.145 104.14 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ENV"
-			(at 144.145 106.68 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_2.5x2.5mm_Drill1.2mm"
-			(at 149.225 97.155 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 149.225 97.155 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 149.225 102.235 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f0a3a7c2-532c-4076-b704-c6c22c6a75df")
-		)
-		(instances
-			(project "basschorus"
-				(path "/7f3b4bac-3b2a-4af0-92ae-ccc3fcedc393/33ab3349-f426-4332-ae70-9827b26539ee"
-					(reference "TP10")
 					(unit 1)
 				)
 			)
