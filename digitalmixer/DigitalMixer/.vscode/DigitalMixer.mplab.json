@@ -1,0 +1,39 @@
+{
+    "version": "1.10",
+    "configurations": [
+        {
+            "name": "default",
+            "id": "conf1",
+            "device": "dsPIC33AK128MC102",
+            "imagePath": "./out/DigitalMixer/default.elf",
+            "packs": [
+                {
+                    "name": "dsPIC33AK-MC_DFP",
+                    "vendor": "Microchip",
+                    "version": "1.7.291"
+                }
+            ],
+            "fileSet": "default",
+            "toolchain": "default-XC-DSC"
+        }
+    ],
+    "propertyGroups": [
+        {
+            "name": "default-XC-DSC",
+            "type": "toolchain",
+            "provider": "microchip.toolchains:xc-dsc@4.00.00",
+            "properties": {}
+        }
+    ],
+    "fileSets": [
+        {
+            "name": "default",
+            "files": [
+                {
+                    "include": "**/*",
+                    "exclude": "**/@(build|_build|out|cmake|.vscode)/**/*"
+                }
+            ]
+        }
+    ]
+}

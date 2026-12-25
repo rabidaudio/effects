@@ -1,0 +1,8 @@
+{
+    "mplab.clangd.compileCommandsDir": "${workspaceFolder}/_build/DigitalMixer/default",
+    "mplab.clangd.arguments": [
+        "--header-insertion=never"
+    ],
+    "mplab.clangd.path": "/Applications/microchip/xc-dsc/v4.00/bin/xc-dsc-clangd",
+    "C_Cpp.intelliSenseEngine": "disabled"
+}

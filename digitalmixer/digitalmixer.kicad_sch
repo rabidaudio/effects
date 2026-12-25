@@ -489,217 +489,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:ADP7118ACPZN"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at 0 10.16 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify top)
-				)
-			)
-			(property "Value" "ADP7118ACPZN"
-				(at 0 6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_CSP:LFCSP-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
-				(at 0 -12.7 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ADP7142.pdf"
-				(at 0 -15.24 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "200mA, Low Noise, CMOS Low Dropout Regulator, Positive, Adjustable, LFCSP-6"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "linear regulator ldo adjustable positive"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "LFCSP*1EP*2x2mm*P0.65mm*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "ADP7118ACPZN_0_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "ADP7118ACPZN_1_1"
-				(pin power_in line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "VIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "VOUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "SENSE/ADJ"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "SS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Regulator_Linear:AP2112K-3.3"
 			(pin_names
 				(offset 0.254)
@@ -1125,6 +914,199 @@
 					(at 5.08 -5.08 180)
 					(length 2.54)
 					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "_project:ADP7118AUJZ-5.0"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify top)
+				)
+			)
+			(property "Value" "ADP7118AUJZ-5.0"
+				(at 0 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_CSP:LFCSP-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
+				(at 0 -12.7 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ADP7142.pdf"
+				(at 0 -15.24 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "200mA, Low Noise, CMOS Low Dropout Regulator, Positive, Adjustable, LFCSP-6"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "linear regulator ldo adjustable positive"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "LFCSP*1EP*2x2mm*P0.65mm*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "ADP7118AUJZ-5.0_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "ADP7118AUJZ-5.0_1_1"
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "SENSE/ADJ"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1802,10 +1784,6 @@
 		(color 0 0 0 0)
 		(uuid "ecc61dc2-0c74-49ed-afe2-810365f7dd44")
 	)
-	(no_connect
-		(at 223.52 34.29)
-		(uuid "38bcd6a4-9998-45c2-ad04-9b6776370e80")
-	)
 	(wire
 		(pts
 			(xy 246.38 31.75) (xy 246.38 29.21)
@@ -1858,7 +1836,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 38.1) (xy 191.77 41.91)
+			(xy 191.77 35.56) (xy 191.77 39.37)
 		)
 		(stroke
 			(width 0)
@@ -1898,7 +1876,7 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 39.37) (xy 267.97 44.45)
+			(xy 267.97 36.83) (xy 267.97 41.91)
 		)
 		(stroke
 			(width 0)
@@ -1998,7 +1976,7 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 39.37) (xy 232.41 43.18)
+			(xy 232.41 36.83) (xy 232.41 40.64)
 		)
 		(stroke
 			(width 0)
@@ -2078,7 +2056,7 @@
 	)
 	(wire
 		(pts
-			(xy 242.57 39.37) (xy 242.57 43.18)
+			(xy 242.57 36.83) (xy 242.57 40.64)
 		)
 		(stroke
 			(width 0)
@@ -2184,7 +2162,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 267.97 35.56 0)
+		(at 267.97 34.29 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2193,7 +2171,7 @@
 		(fields_autoplaced yes)
 		(uuid "2b590bd1-c63f-4aef-8921-bdc91d164ad8")
 		(property "Reference" "C11"
-			(at 270.51 34.2962 0)
+			(at 270.51 33.0262 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2202,7 +2180,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 270.51 36.8362 0)
+			(at 270.51 35.5662 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2210,8 +2188,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 267.97 35.56 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 267.97 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2220,7 +2198,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 267.97 35.56 0)
+			(at 267.97 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2229,7 +2207,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 267.97 35.56 0)
+			(at 267.97 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2254,7 +2232,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 232.41 35.56 0)
+		(at 232.41 34.29 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2263,7 +2241,7 @@
 		(fields_autoplaced yes)
 		(uuid "435feb9f-301d-4955-8734-7b303588f47a")
 		(property "Reference" "C9"
-			(at 234.95 34.2962 0)
+			(at 234.95 33.0262 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2272,7 +2250,7 @@
 			)
 		)
 		(property "Value" "2.2u"
-			(at 234.95 36.8362 0)
+			(at 234.95 35.5662 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2280,8 +2258,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 232.41 35.56 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 232.41 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2290,7 +2268,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 232.41 35.56 0)
+			(at 232.41 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2299,7 +2277,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 232.41 35.56 0)
+			(at 232.41 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2536,7 +2514,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 191.77 34.29 0)
+		(at 191.77 33.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2545,7 +2523,7 @@
 		(fields_autoplaced yes)
 		(uuid "5fbaeed5-343d-4787-a675-ab816b4197ac")
 		(property "Reference" "C8"
-			(at 194.31 33.0262 0)
+			(at 194.31 31.7562 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2554,7 +2532,7 @@
 			)
 		)
 		(property "Value" "2.2u"
-			(at 194.31 35.5662 0)
+			(at 194.31 34.2962 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2562,8 +2540,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 191.77 34.29 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 191.77 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2572,7 +2550,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 191.77 34.29 0)
+			(at 191.77 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2581,7 +2559,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 191.77 34.29 0)
+			(at 191.77 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2672,7 +2650,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 242.57 35.56 0)
+		(at 242.57 34.29 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2681,7 +2659,7 @@
 		(fields_autoplaced yes)
 		(uuid "66d16a3a-07cf-497c-839f-7a94b3f65973")
 		(property "Reference" "C10"
-			(at 245.11 34.2962 0)
+			(at 245.11 33.0262 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2690,7 +2668,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 245.11 36.8362 0)
+			(at 245.11 35.5662 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2698,8 +2676,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 242.57 35.56 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 242.57 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2708,7 +2686,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 242.57 35.56 0)
+			(at 242.57 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2717,7 +2695,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 242.57 35.56 0)
+			(at 242.57 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2742,7 +2720,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 242.57 43.18 0)
+		(at 242.57 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2751,7 +2729,7 @@
 		(fields_autoplaced yes)
 		(uuid "7a6f126b-a001-4f47-940b-a0a6270b3f02")
 		(property "Reference" "#PWR020"
-			(at 242.57 49.53 0)
+			(at 242.57 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2760,7 +2738,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 242.57 48.26 0)
+			(at 242.57 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2768,7 +2746,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 242.57 43.18 0)
+			(at 242.57 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2777,7 +2755,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 242.57 43.18 0)
+			(at 242.57 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2786,7 +2764,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 242.57 43.18 0)
+			(at 242.57 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2808,7 +2786,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 191.77 41.91 0)
+		(at 191.77 39.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2817,7 +2795,7 @@
 		(fields_autoplaced yes)
 		(uuid "7bb3ba99-d645-48f5-8ae6-f8ba05f61f5a")
 		(property "Reference" "#PWR016"
-			(at 191.77 48.26 0)
+			(at 191.77 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2826,7 +2804,7 @@
 			)
 		)
 		(property "Value" "GNDA"
-			(at 191.77 46.99 0)
+			(at 191.77 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2834,7 +2812,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 191.77 41.91 0)
+			(at 191.77 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2843,7 +2821,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 191.77 41.91 0)
+			(at 191.77 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2852,7 +2830,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 191.77 41.91 0)
+			(at 191.77 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3158,7 +3136,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 232.41 43.18 0)
+		(at 232.41 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3167,7 +3145,7 @@
 		(fields_autoplaced yes)
 		(uuid "d41aef2e-f082-4414-a0a1-c2208bf744bd")
 		(property "Reference" "#PWR018"
-			(at 232.41 49.53 0)
+			(at 232.41 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3176,7 +3154,7 @@
 			)
 		)
 		(property "Value" "GNDA"
-			(at 232.41 48.26 0)
+			(at 232.41 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3184,7 +3162,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 232.41 43.18 0)
+			(at 232.41 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3193,7 +3171,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 232.41 43.18 0)
+			(at 232.41 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3202,7 +3180,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 232.41 43.18 0)
+			(at 232.41 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3356,7 +3334,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 267.97 44.45 0)
+		(at 267.97 41.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3365,7 +3343,7 @@
 		(fields_autoplaced yes)
 		(uuid "f6eb89d2-e153-4d9c-916f-dcb44ee155bb")
 		(property "Reference" "#PWR021"
-			(at 267.97 50.8 0)
+			(at 267.97 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3374,7 +3352,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 267.97 49.53 0)
+			(at 267.97 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3382,7 +3360,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 267.97 44.45 0)
+			(at 267.97 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3391,7 +3369,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 267.97 44.45 0)
+			(at 267.97 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3400,7 +3378,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 267.97 44.45 0)
+			(at 267.97 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3421,7 +3399,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:ADP7118ACPZN")
+		(lib_id "_project:ADP7118AUJZ-5.0")
 		(at 213.36 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3446,7 +3424,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_CSP:LFCSP-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 213.36 44.45 0)
 			(effects
 				(font
@@ -3482,9 +3460,6 @@
 		)
 		(pin "5"
 			(uuid "0ea52dfc-3cd1-41a5-ba8e-ce94c6e94e61")
-		)
-		(pin "6"
-			(uuid "72d16f8c-7fe5-43cc-9c11-dad56dc1a6f8")
 		)
 		(pin "3"
 			(uuid "4d9ed9dd-3588-4b44-b6e6-cf823f6e8b4b")

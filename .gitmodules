@@ -1,0 +1,3 @@
+[submodule "digitalmixer/DigitalMixer/fptc-lib"]
+	path = digitalmixer/DigitalMixer/fptc-lib
+	url = https://github.com/mgetka/fptc-lib

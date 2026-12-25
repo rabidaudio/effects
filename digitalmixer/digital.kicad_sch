@@ -13767,75 +13767,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
-		(at 190.5 88.9 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0128d31f-837a-4a27-8ab7-a3507eeca54f")
-		(property "Reference" "C7"
-			(at 194.31 83.82 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4.7u"
-			(at 194.31 86.36 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 190.5 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 190.5 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 190.5 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6f773a7f-29a4-4a45-bc50-e2d67cf3f479")
-		)
-		(pin "2"
-			(uuid "24110b7c-2ec5-427f-a2a7-d7d74d987c61")
-		)
-		(instances
-			(project "digitalmixer"
-				(path "/af293968-c150-4aae-8b2f-eff0941844da/6b664928-0566-46ab-a4ce-a93b33ec8917"
-					(reference "C7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:VDD")
 		(at 83.82 34.29 0)
 		(unit 1)
@@ -13911,7 +13842,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "074cb74f-f384-4151-82d8-c438667c151b")
-		(property "Reference" "C4"
+		(property "Reference" "CU4"
 			(at 276.86 61.7981 0)
 			(effects
 				(font
@@ -13929,7 +13860,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.3"
 			(at 274.32 63.5 0)
 			(effects
 				(font
@@ -13965,7 +13896,7 @@
 		(instances
 			(project "digitalmixer"
 				(path "/af293968-c150-4aae-8b2f-eff0941844da/6b664928-0566-46ab-a4ce-a93b33ec8917"
-					(reference "C4")
+					(reference "CU4")
 					(unit 1)
 				)
 			)
@@ -13981,7 +13912,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0819bb81-c018-4e65-ab45-8bfe460b6cba")
-		(property "Reference" "C6"
+		(property "Reference" "CU6"
 			(at 274.32 116.4081 0)
 			(effects
 				(font
@@ -13999,7 +13930,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.3"
 			(at 271.78 118.11 0)
 			(effects
 				(font
@@ -14035,7 +13966,7 @@
 		(instances
 			(project "digitalmixer"
 				(path "/af293968-c150-4aae-8b2f-eff0941844da/6b664928-0566-46ab-a4ce-a93b33ec8917"
-					(reference "C6")
+					(reference "CU6")
 					(unit 1)
 				)
 			)
@@ -14397,7 +14328,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 105.41 48.26 0)
 			(effects
 				(font
@@ -14532,7 +14463,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 233.68 63.5 0)
 			(effects
 				(font
@@ -14734,7 +14665,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 115.062 59.69 90)
 			(effects
 				(font
@@ -14795,7 +14726,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "dsPIC33AK128MC106"
 			(at 19.05 95.2499 0)
 			(effects
 				(font
@@ -14804,7 +14735,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm"
 			(at 96.52 54.61 0)
 			(effects
 				(font
@@ -14951,7 +14882,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 55.88 48.26 0)
 			(effects
 				(font
@@ -15020,7 +14951,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 72.39 48.26 0)
 			(effects
 				(font
@@ -15089,7 +15020,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 52.07 48.26 0)
 			(effects
 				(font
@@ -15156,7 +15087,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 119.38 97.79 0)
 			(effects
 				(font
@@ -15357,7 +15288,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 267.97 118.11 0)
 			(effects
 				(font
@@ -15689,7 +15620,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 119.38 105.41 0)
 			(effects
 				(font
@@ -15824,7 +15755,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 68.58 48.26 0)
 			(effects
 				(font
@@ -15893,7 +15824,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 270.51 63.5 0)
 			(effects
 				(font
@@ -16158,7 +16089,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c5cba876-c9dd-4575-aa96-6a335886fc80")
-		(property "Reference" "C2"
+		(property "Reference" "CU2"
 			(at 238.76 62.23 0)
 			(effects
 				(font
@@ -16176,7 +16107,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.3"
 			(at 237.49 63.5 0)
 			(effects
 				(font
@@ -16212,7 +16143,7 @@
 		(instances
 			(project "digitalmixer"
 				(path "/af293968-c150-4aae-8b2f-eff0941844da/6b664928-0566-46ab-a4ce-a93b33ec8917"
-					(reference "C2")
+					(reference "CU2")
 					(unit 1)
 				)
 			)
@@ -16311,7 +16242,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 91.44 48.26 0)
 			(effects
 				(font
@@ -16380,7 +16311,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 101.6 48.26 0)
 			(effects
 				(font
@@ -16585,7 +16516,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 87.63 48.26 0)
 			(effects
 				(font
@@ -16721,7 +16652,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
 			(at 43.18 173.99 0)
 			(effects
 				(font
