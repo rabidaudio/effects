@@ -2511,16 +2511,6 @@
 		)
 		(uuid "79361ed4-5b2f-4d8d-88a4-bcc759d1e1a7")
 	)
-	(text "See examples for buffers"
-		(exclude_from_sim no)
-		(at 309.88 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "7985f46e-d8a2-49d3-a602-0d466d7657d9")
-	)
 	(text "I2S1: IN/RECV"
 		(exclude_from_sim no)
 		(at 226.06 104.14 0)
@@ -2582,16 +2572,6 @@
 			(justify right)
 		)
 		(uuid "d0fba292-5fcf-46b6-9e15-2c5970d615b2")
-	)
-	(text "add external low-pass filter to remove sampling/aliasing noise"
-		(exclude_from_sim no)
-		(at 304.8 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "d8758f7c-4b61-455b-a103-0da389d3c5f5")
 	)
 	(text "clocks must be started before reset pulled high\n512*fs=24.576MHz\nUse REFO pin"
 		(exclude_from_sim no)
@@ -2769,6 +2749,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d4d3bb99-3e5c-4cd7-860f-2aca3f209719")
+	)
+	(junction
+		(at 271.78 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d9096ea8-7d50-4a61-83c0-1e655ac6df6c")
 	)
 	(junction
 		(at 250.19 58.42)
@@ -2961,6 +2947,16 @@
 			(type default)
 		)
 		(uuid "2132296b-7971-47ec-96b3-365c4016ac06")
+	)
+	(wire
+		(pts
+			(xy 271.78 109.22) (xy 276.86 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23180263-8e99-4ed8-b031-34bc8a59a821")
 	)
 	(wire
 		(pts
@@ -13542,6 +13538,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "VCOM"
+		(shape input)
+		(at 276.86 109.22 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "89dc397e-d628-483b-a761-c859c799b051")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 284.9857 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)

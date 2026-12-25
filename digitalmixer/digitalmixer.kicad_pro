@@ -631,6 +631,10 @@
     [
       "6b664928-0566-46ab-a4ce-a93b33ec8917",
       "DIGITAL"
+    ],
+    [
+      "6bf11ea6-da1f-47e2-b5ca-f21db53e34bc",
+      "ANALOG"
     ]
   ],
   "text_variables": {}
