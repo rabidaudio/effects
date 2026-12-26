@@ -18,7 +18,7 @@ int main(){
         // internal RC or external crystal -> PPL1
         // PPL1 -> 160MHz (max 200MHz)
         // System clock: PPL1
-        // REFO1: PPL1 scaled to 24.576MHz
+        // REFO1: PPL1 scaled to 24.576MHz (used to drive Codec at 48KHz sample rate)
         // Fast and Normal peripherals are automatically 1/2 and 1/4 system clock,
         // puting SPI at 80MHz
     // configure pin mappings
@@ -27,8 +27,19 @@ int main(){
         // map peripherals to outputs
         // re-lock
     // configure hardware
+        // SPI1, SPI2 in Audio Mode, I2S, Client, 24bit
+        // ADC TBD
+        // GPIOs TBD
+        // Timer?
     // configure DMA
+        // 
     // enable codec
+    // configure codec (via SPI3)
+        // Codec master mode, 512 fs
+        // 24bit I2S
+        // oversampling
+        // inversion (doesn't need to be done in software....)
+        // de-emphasis @ 48khz mode
 
     // DMA: load audio data in to registers of given block size (16? ~.3ms, 64? ~1ms),
     // interrupt handler when full to run audio process block

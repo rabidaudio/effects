@@ -1,11 +1,12 @@
 #pragma once
 
 #include "fp8q24.h"
-#inclide "SecondOrderFilter.h"
+#include "LinkwitzRileyFilter.h"
 
 enum class Mode { BYPASS, NORMAL, TONE };
 enum class ToneMode { HIGHPASS_WET, LOWPASS_WET };
 
+#define BLOCK_SIZE 16 // TODO
 
 class Mixer {
     private:
@@ -15,11 +16,10 @@ class Mixer {
         ToneMode toneMode_ = HIGHPASS_WET;
         fp8u24_t cutoff_;
 
-        SecondOrderFilter hp_;
-        SecondOrderFilter lp_;
-        SecondOrderFilter* wetf_;
-        SecondOrderFilter* dryf_;
-
+        // TODO: 4th order instead?
+        LinkwitzRileyFilter lr_;
+        // TODO: is this right??
+        DelayLine<2*BLOCK_SIZE> delay_;
     public:
 
     void setMix(fp8u24_t mix) {
@@ -35,27 +35,14 @@ class Mixer {
     }
 
     void setCutoff(fp8u24_t cutoff) {
-        lp_.setCutoff(cutoff);
-        hp_.setCutoff(cutoff);
+        lr_.setCutoff(cutoff);
     }
 
     void setToneMode(ToneMode tm) {
         toneMode_ = tm;
-        if (tm == HIGHPASS_WET) {
-            wetf_ = &hp_;
-            dryf_ = &lp_;
-        } else {
-            wetf_ = &lp_;
-            dryf_ = &hp_;
-        }
     }
 
     void setup() {
-        lp_.setFilterType(LOW_PASS);
-        hp_.setFilterType(HIGH_PASS);
-        // LR filters have a Q=0.5 at the same cutoff for an even magnitude when summed
-        hp_.setQ(FPT_ONE_HALF);
-        lp_.setQ(FPT_ONE_HALF);
         setToneMode(toneMode_);
     }
 
@@ -68,8 +55,15 @@ class Mixer {
                     dry = in[i];
                     break;
                 case TONE:
-                    wet = wetf_->process(in[i]);
-                    dry = dryf_->process(in[i]);
+                    fp8u24_t low = lr_.processLow(in[i]);
+                    fp8u24_t high = lr_.processHigh(in[i]);
+                    if (toneMode_ == HIGHPASS_WET) {
+                        wet = high;
+                        dry = low;
+                    } else {
+                        wet = low;
+                        dry = high;
+                    }
                     break;
                 case BYPASS:
                     dry = in[i];
@@ -79,8 +73,10 @@ class Mixer {
             
             // send the wet to send
             send[i] = wet;
+            // send the dry through the delay line
+            dry = delay_.process(dry);
             
-            // mix the delayed and the return
+            // mix the dry and the return
             fp8u24_t r = mode_ == BYPASS ? 0 : recv[i]; // read from recv
             if (inverted_) {
                 r = -(r); // invert if phase inversion enabled
