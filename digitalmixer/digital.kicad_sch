@@ -2481,16 +2481,6 @@
 		)
 		(uuid "51f647c1-3696-43bb-9167-ee33c2992546")
 	)
-	(text "grounds should connect under part"
-		(exclude_from_sim no)
-		(at 251.46 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "5d43ce04-dff7-4594-b283-8cdba2d7b414")
-	)
 	(text "SPI mode"
 		(exclude_from_sim no)
 		(at 234.95 86.36 0)
@@ -2572,6 +2562,16 @@
 			(justify right)
 		)
 		(uuid "d0fba292-5fcf-46b6-9e15-2c5970d615b2")
+	)
+	(text "TODO: could use for signal detection LEDs"
+		(exclude_from_sim no)
+		(at 287.02 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "e97a2d1d-7b8b-4e0f-a378-570dba06353f")
 	)
 	(text "clocks must be started before reset pulled high\n512*fs=24.576MHz\nUse REFO pin"
 		(exclude_from_sim no)
@@ -13102,6 +13102,28 @@
 			)
 		)
 	)
+	(global_label "A_EXPR"
+		(shape input)
+		(at 132.08 76.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "17edb2a3-0201-41f8-af46-cb1b2f0a58d5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 142.0199 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "PGC"
 		(shape input)
 		(at 59.69 180.34 0)
@@ -13115,6 +13137,28 @@
 		(uuid "1b5cbf38-e409-4b2f-901b-c8eafc3d2ced")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.4852 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "D_PHASE"
+		(shape input)
+		(at 118.11 80.01 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "20557296-e443-4726-901d-dd8ac0826155")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 129.3804 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13186,6 +13230,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "D_EXPR_DETECT"
+		(shape input)
+		(at 118.11 87.63 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2e06bebb-36b2-4d8a-86a1-8812e20a9314")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 135.9721 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -13344,6 +13410,28 @@
 			)
 		)
 	)
+	(global_label "A_MIX"
+		(shape input)
+		(at 146.05 77.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4a115f2f-3c8a-4673-b45a-42d5b4737bcf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 154.3571 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "OUT+"
 		(shape input)
 		(at 271.78 91.44 0)
@@ -13450,6 +13538,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "A_EFFECT"
+		(shape input)
+		(at 139.7 69.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6a32a881-d7c3-40ac-b98e-1c11a57f8e22")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 151.4542 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -13687,6 +13797,28 @@
 		(uuid "c30b78fc-ab23-4990-85aa-31eaab6b678b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 110.9352 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "A_VOL"
+		(shape input)
+		(at 143.51 66.04 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c5501626-22ea-4faa-a152-04e340770625")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 151.9986 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -2905,7 +2905,7 @@
 	)
 	(text "TODO: if there are enough GPIOs,\nplug detect inputs to mute outputs"
 		(exclude_from_sim no)
-		(at 121.92 20.32 0)
+		(at 60.96 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3065,10 +3065,22 @@
 		(uuid "45aab2e4-2874-4a5f-acb9-9f3827e7dc65")
 	)
 	(junction
+		(at 33.02 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4fef3d79-8ad8-47bc-b573-5d83172d7007")
+	)
+	(junction
 		(at 217.17 26.67)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "562bb515-5305-4e48-b8e4-f15ada05e3ce")
+	)
+	(junction
+		(at 26.67 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5734b00e-6f8b-4c60-995b-c7177c036958")
 	)
 	(junction
 		(at 116.84 69.85)
@@ -3191,6 +3203,12 @@
 		(uuid "d64edfd5-c382-4702-8a03-401e5795de1a")
 	)
 	(junction
+		(at 33.02 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "daeeadea-6c17-4fff-bb00-0558bb86e870")
+	)
+	(junction
 		(at 116.84 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3278,6 +3296,16 @@
 	)
 	(wire
 		(pts
+			(xy 38.1 74.93) (xy 33.02 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "068ee784-8daa-4d62-8129-411d36671d8a")
+	)
+	(wire
+		(pts
 			(xy 57.15 179.07) (xy 57.15 175.26)
 		)
 		(stroke
@@ -3295,6 +3323,16 @@
 			(type default)
 		)
 		(uuid "0d74b2f0-92b9-410d-b84d-c7d69e2d2ac8")
+	)
+	(wire
+		(pts
+			(xy 27.94 60.96) (xy 27.94 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e42553a-e848-4446-8783-ea2866188b08")
 	)
 	(wire
 		(pts
@@ -3558,6 +3596,16 @@
 	)
 	(wire
 		(pts
+			(xy 33.02 74.93) (xy 27.94 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "378bf6f4-5068-47d9-a6c9-3a387ff2fd9d")
+	)
+	(wire
+		(pts
 			(xy 128.27 78.74) (xy 129.54 78.74)
 		)
 		(stroke
@@ -3565,6 +3613,16 @@
 			(type default)
 		)
 		(uuid "380c19ef-6b8d-40b9-b1b0-19a5748b6da3")
+	)
+	(wire
+		(pts
+			(xy 38.1 53.34) (xy 38.1 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b3e8347-6d7e-4ea2-be9c-471855a69bee")
 	)
 	(wire
 		(pts
@@ -3658,6 +3716,16 @@
 	)
 	(wire
 		(pts
+			(xy 90.17 33.02) (xy 90.17 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a42bb35-6775-4170-9d70-e12e08281ef0")
+	)
+	(wire
+		(pts
 			(xy 71.12 73.66) (xy 71.12 71.12)
 		)
 		(stroke
@@ -3748,6 +3816,36 @@
 	)
 	(wire
 		(pts
+			(xy 38.1 66.04) (xy 39.37 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57e18fa7-65c9-4bd7-bec2-7a448f97dc88")
+	)
+	(wire
+		(pts
+			(xy 27.94 74.93) (xy 27.94 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59f89ecd-f58e-430a-8ffe-da49cc6a1183")
+	)
+	(wire
+		(pts
+			(xy 39.37 66.04) (xy 39.37 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5bf76227-85f8-4462-a46c-4de452db947a")
+	)
+	(wire
+		(pts
 			(xy 232.41 26.67) (xy 236.22 26.67)
 		)
 		(stroke
@@ -3828,6 +3926,16 @@
 	)
 	(wire
 		(pts
+			(xy 50.8 29.21) (xy 55.88 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64cfe48f-4889-43c2-bd40-7825d66dcbee")
+	)
+	(wire
+		(pts
 			(xy 57.15 175.26) (xy 48.26 175.26)
 		)
 		(stroke
@@ -3885,6 +3993,16 @@
 			(type default)
 		)
 		(uuid "67aa3296-a128-44c5-babb-8670a389abf2")
+	)
+	(wire
+		(pts
+			(xy 39.37 63.5) (xy 26.67 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a25e615-1d1d-4e29-9bc4-93772583d7f4")
 	)
 	(wire
 		(pts
@@ -4078,6 +4196,16 @@
 	)
 	(wire
 		(pts
+			(xy 90.17 21.59) (xy 90.17 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a665dd9-2401-44d2-b3ac-d3951ba94c9f")
+	)
+	(wire
+		(pts
 			(xy 210.82 76.2) (xy 210.82 81.28)
 		)
 		(stroke
@@ -4138,6 +4266,16 @@
 	)
 	(wire
 		(pts
+			(xy 33.02 77.47) (xy 33.02 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "937eaece-1bb7-4663-b383-c785d979279c")
+	)
+	(wire
+		(pts
 			(xy 127 78.74) (xy 128.27 78.74)
 		)
 		(stroke
@@ -4178,6 +4316,16 @@
 	)
 	(wire
 		(pts
+			(xy 38.1 71.12) (xy 38.1 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f1d6064-1921-44e6-947a-5fd39c418be6")
+	)
+	(wire
+		(pts
 			(xy 68.58 129.54) (xy 68.58 127)
 		)
 		(stroke
@@ -4205,6 +4353,16 @@
 			(type default)
 		)
 		(uuid "a39f64fa-41fe-41de-975d-4a43fef8aaf5")
+	)
+	(wire
+		(pts
+			(xy 59.69 33.02) (xy 59.69 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a66011ca-f5b2-4a5e-8c4d-563f67c1d404")
 	)
 	(wire
 		(pts
@@ -4245,6 +4403,16 @@
 			(type default)
 		)
 		(uuid "adce38bc-ca3a-492d-a71a-47e4f76be842")
+	)
+	(wire
+		(pts
+			(xy 26.67 66.04) (xy 27.94 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae0491d6-1cc0-44f5-b855-d56c0810466f")
 	)
 	(wire
 		(pts
@@ -4335,6 +4503,16 @@
 			(type default)
 		)
 		(uuid "c16905a5-8dfb-40ae-aea4-4c4eb5bec18b")
+	)
+	(wire
+		(pts
+			(xy 33.02 53.34) (xy 38.1 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c23eb8ed-6f14-4766-a2bb-f707abc39407")
 	)
 	(wire
 		(pts
@@ -4448,6 +4626,16 @@
 	)
 	(wire
 		(pts
+			(xy 81.28 29.21) (xy 86.36 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2eae98a-b50e-42fa-844e-0611d2a6cf17")
+	)
+	(wire
+		(pts
 			(xy 245.11 36.83) (xy 245.11 40.64)
 		)
 		(stroke
@@ -4495,6 +4683,16 @@
 			(type default)
 		)
 		(uuid "dac14be0-16e4-411f-b8d1-6cf742a9f77f")
+	)
+	(wire
+		(pts
+			(xy 27.94 53.34) (xy 33.02 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db71a152-86ff-4dc0-b6d3-ef217050e3f9")
 	)
 	(wire
 		(pts
@@ -4608,6 +4806,16 @@
 	)
 	(wire
 		(pts
+			(xy 26.67 63.5) (xy 26.67 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f194ea51-569c-4db7-ade8-2bfaf5461c98")
+	)
+	(wire
+		(pts
 			(xy 261.62 144.78) (xy 261.62 140.97)
 		)
 		(stroke
@@ -4688,6 +4896,26 @@
 	)
 	(wire
 		(pts
+			(xy 59.69 21.59) (xy 59.69 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f982687d-1742-448a-9632-c3caec2cb745")
+	)
+	(wire
+		(pts
+			(xy 24.13 66.04) (xy 26.67 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9a23121-6d1b-4326-b2fb-ca89e8dd0bb0")
+	)
+	(wire
+		(pts
 			(xy 190.5 26.67) (xy 181.61 26.67)
 		)
 		(stroke
@@ -4726,7 +4954,29 @@
 		)
 		(uuid "ff7659bb-d835-4ec7-b041-45b41cef58a4")
 	)
-	(global_label "EXPR_DETECT"
+	(global_label "A_EFFECT"
+		(shape input)
+		(at 50.8 29.21 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "17bf2626-a41a-4002-b003-b85366c14a4b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 39.0458 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "D_EXPR_DETECT"
 		(shape input)
 		(at 54.61 172.72 0)
 		(fields_autoplaced yes)
@@ -4738,7 +4988,7 @@
 		)
 		(uuid "1dc76ba9-4f34-4c9a-9162-0ab573d0d8c3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 70.2345 172.72 0)
+			(at 72.4721 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4761,6 +5011,28 @@
 		(uuid "2f69ffac-d886-4c28-b6ce-03f14938d34f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 168.2834 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "D_PHASE"
+		(shape input)
+		(at 24.13 66.04 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "403972f8-68b6-48b4-b352-250e2041d4a5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 12.8596 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4805,6 +5077,28 @@
 		(uuid "84267fb7-939f-472b-8d5f-8d29afeb6b16")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 85.8543 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "A_VOL"
+		(shape input)
+		(at 81.28 29.21 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a7092c35-cded-418f-a178-68b47f721e15")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 72.7914 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5220,6 +5514,145 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VDD")
+		(at 90.17 21.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0f887317-9a75-448a-804b-192f410422ef")
+		(property "Reference" "#PWR048"
+			(at 90.17 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VDD"
+			(at 90.17 16.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 90.17 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 90.17 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VDD\""
+			(at 90.17 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f7a3f989-ab8b-4071-83b2-43ee0ad1f5ef")
+		)
+		(instances
+			(project "digitalmixer"
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
+					(reference "#PWR048")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 59.69 29.21 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "114da1c0-91ac-4dfe-adf5-4eb967302eaa")
+		(property "Reference" "RV3"
+			(at 62.23 27.9399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "R_EFFECT"
+			(at 62.23 30.4799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles"
+			(at 59.69 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 59.69 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Potentiometer"
+			(at 59.69 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d881bc39-7ca8-46b6-be6b-c3d59245d5d5")
+		)
+		(pin "2"
+			(uuid "79dd7a3a-978e-436a-8483-563d16eb4887")
+		)
+		(pin "3"
+			(uuid "c6c9eb0d-b743-4053-a216-52371dfebf5e")
+		)
+		(instances
+			(project "digitalmixer"
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
+					(reference "RV3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GNDA")
 		(at 97.79 95.25 0)
 		(unit 1)
@@ -5447,7 +5880,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
 			(at 105.41 81.28 0)
 			(effects
 				(font
@@ -5520,6 +5953,79 @@
 			(project ""
 				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
 					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 90.17 29.21 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1d6ac74c-554e-494b-850b-ccf6a16db0db")
+		(property "Reference" "RV2"
+			(at 92.71 27.9399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "R_VOL"
+			(at 92.71 30.4799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles"
+			(at 90.17 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 90.17 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Potentiometer"
+			(at 90.17 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "90b24b9a-da7d-4927-8e48-c6acf381ea4f")
+		)
+		(pin "2"
+			(uuid "30cbe0e3-00cd-4bd2-b91e-5afa8fa9d365")
+		)
+		(pin "3"
+			(uuid "819f4442-879e-4000-93ac-cab0afc71ba5")
+		)
+		(instances
+			(project "digitalmixer"
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
+					(reference "RV2")
 					(unit 1)
 				)
 			)
@@ -5673,6 +6179,72 @@
 			(project "digitalmixer"
 				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
 					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 33.02 77.47 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2fb172c2-0162-4bbc-90f9-9d6f683e7e7c")
+		(property "Reference" "#PWR053"
+			(at 33.02 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 33.02 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 33.02 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e9276e2e-752c-4fb3-9fdd-84693f9e902c")
+		)
+		(instances
+			(project "digitalmixer"
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -6728,7 +7300,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Slide_DPDT")
-		(at 20.32 58.42 0)
+		(at 33.02 66.04 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6737,7 +7309,7 @@
 		(fields_autoplaced yes)
 		(uuid "58e5ae8d-bedb-4c3c-8fa8-f4242aed3441")
 		(property "Reference" "SW1"
-			(at 20.32 48.26 0)
+			(at 33.02 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6745,7 +7317,7 @@
 			)
 		)
 		(property "Value" "SW_PHASE"
-			(at 20.32 50.8 0)
+			(at 33.02 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6753,7 +7325,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 34.29 53.34 0)
+			(at 46.99 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6762,7 +7334,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 20.32 58.42 0)
+			(at 33.02 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6771,7 +7343,7 @@
 			)
 		)
 		(property "Description" "Slide Switch, dual pole double throw"
-			(at 20.32 58.42 0)
+			(at 33.02 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6833,7 +7405,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
 			(at 208.28 133.35 0)
 			(effects
 				(font
@@ -7245,6 +7817,72 @@
 			(project ""
 				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
 					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 90.17 35.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6d457645-b5e9-4c4e-b277-38457296fa46")
+		(property "Reference" "#PWR049"
+			(at 90.17 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 90.17 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 90.17 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 90.17 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 90.17 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c5e2ff2c-2007-4a34-90e4-b6489af32dd5")
+		)
+		(instances
+			(project "digitalmixer"
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -7890,7 +8528,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles"
 			(at 30.48 29.21 0)
 			(effects
 				(font
@@ -8217,6 +8855,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 59.69 35.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "aa58d3bd-c300-444b-b3ef-2f2ba6b029e4")
+		(property "Reference" "#PWR051"
+			(at 59.69 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 59.69 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 59.69 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 59.69 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5d0ce87b-42cc-435a-b597-dd29a7c5e97c")
+		)
+		(instances
+			(project "digitalmixer"
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Barrel_Jack")
 		(at 162.56 29.21 0)
 		(mirror x)
@@ -8352,6 +9056,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VDD")
+		(at 59.69 21.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c8ffc598-016c-4cb3-8ad6-144675c4de79")
+		(property "Reference" "#PWR050"
+			(at 59.69 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VDD"
+			(at 59.69 16.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 59.69 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VDD\""
+			(at 59.69 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e2570e2e-601d-41f9-9000-b98c06f2fd72")
+		)
+		(instances
+			(project "digitalmixer"
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
+					(reference "#PWR050")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Audio:AudioJack3_Switch")
 		(at 246.38 78.74 0)
 		(mirror y)
@@ -8429,6 +9199,72 @@
 			(project "digitalmixer"
 				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
 					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VDD")
+		(at 33.02 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cbb03662-387e-4121-b321-369ec6eeedb4")
+		(property "Reference" "#PWR052"
+			(at 33.02 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VDD"
+			(at 33.02 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VDD\""
+			(at 33.02 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5ec53362-a8bc-4455-88e6-b40c99b5e87e")
+		)
+		(instances
+			(project "digitalmixer"
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6bf11ea6-da1f-47e2-b5ca-f21db53e34bc"
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -8737,7 +9573,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
 			(at 97.79 138.43 0)
 			(effects
 				(font
@@ -8907,7 +9743,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
 			(at 219.71 86.36 0)
 			(effects
 				(font
@@ -9443,7 +10279,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
 			(at 275.59 33.02 0)
 			(effects
 				(font

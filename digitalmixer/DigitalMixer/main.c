@@ -32,7 +32,24 @@ int main(){
         // GPIOs TBD
         // Timer?
     // configure DMA
-        // 
+        // incoming
+            // Peripheral to memory
+            // Fixed to Block
+            // 4*BLOCK_SIZE bytes per trigger
+            // 1 byte per count
+            // continuous?
+        // outgoing
+            // Memory to peripheral
+            // Block to fixed
+            
+        // use Null Data Write mode?
+        // ping pong mode?
+        // Bit Manipulation -- automatic fp conversion?
+            // {[DMABUF XOR DMAINV] AND ~DMACLR} OR DMASET
+        // 13.5.4 Cascaded Operation (SPI Duplex Servicing) ?
+        // DMA completion interrupt:
+            // run audio processing code
+            
     // enable codec
     // configure codec (via SPI3)
         // Codec master mode, 512 fs
@@ -47,6 +64,7 @@ int main(){
     // timer to trigger ADC and GPIO reads
     // Alternatively: read at start of process block (with DMA configured to load from ADC)
 
+    // TODO: how to avoid partial writes when reconfiguring params? ping pong of config values?
 
     while(1) {
         
