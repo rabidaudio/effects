@@ -2,27 +2,38 @@
 
 #include "fp8q24.h"
 #include "LinkwitzRileyFilter.h"
+#include "DelayLine.h"
 
-enum class Mode { BYPASS, NORMAL, TONE };
-enum class ToneMode { HIGHPASS_WET, LOWPASS_WET };
+#define USE_DELAY_LINE 1
+#define USE_LR4 0
 
-#define BLOCK_SIZE 16 // TODO
+enum class Mode { BYPASS = 1, NORMAL = 2, TONE = 3 };
+enum class ToneMode { HIGHPASS_WET = 1, LOWPASS_WET = 2 };
+
+#define BLOCK_SIZE 512 // TODO
 
 class Mixer {
     private:
-        fp8u24_t mix_ = FPT_ONE;
+        fp8q24_t mix_ = FPT_ONE;
+        fp8q24_t vol_ = FPT_ONE;
         bool inverted_ = false;
-        Mode mode_ = BYPASS;
-        ToneMode toneMode_ = HIGHPASS_WET;
-        fp8u24_t cutoff_;
+        Mode mode_ = Mode::BYPASS;
+        ToneMode toneMode_ = ToneMode::HIGHPASS_WET;
+        fp8q24_t cutoff_;
 
-        // TODO: 4th order instead?
-        LinkwitzRileyFilter lr_;
+#if USE_LR4
+        LinkwitzRiley4Filter lr_;
+#else
+        LinkwitzRiley2Filter lr_;
+#endif
+    
+#if USE_DELAY_LINE
         // TODO: is this right??
         DelayLine<2*BLOCK_SIZE> delay_;
+#endif
     public:
 
-    void setMix(fp8u24_t mix) {
+    void setMix(fp8q24_t mix) {
         mix_ = mix;
     }
 
@@ -34,30 +45,38 @@ class Mixer {
         mode_ = mode;
     }
 
-    void setCutoff(fp8u24_t cutoff) {
+    void setCutoff(fp8q24_t cutoff) {
         lr_.setCutoff(cutoff);
     }
 
     void setToneMode(ToneMode tm) {
         toneMode_ = tm;
     }
+    
+    void setVolume(fp8q24_t vol) {
+        vol_ = vol;
+    }
 
     void setup() {
         setToneMode(toneMode_);
     }
 
-    void processBlock(fp8u24_t* in, fp8u24_t* send, fp8u24_t* recv, fp8u24_t* out, size_t len) {
-        fp8u24_t wet, dry;
+    void processBlock(fp8q24_t* in, fp8q24_t* send, fp8q24_t* recv, fp8q24_t* out, size_t len) {
+        fp8q24_t wet, dry;
         for (size_t i = 0; i < len; i++) {
             switch (mode_) {
-                case NORMAL:
+                case Mode::NORMAL:
                     wet = in[i];
                     dry = in[i];
                     break;
-                case TONE:
-                    fp8u24_t low = lr_.processLow(in[i]);
-                    fp8u24_t high = lr_.processHigh(in[i]);
-                    if (toneMode_ == HIGHPASS_WET) {
+                case Mode::BYPASS:
+                    dry = in[i];
+                    wet = 0;
+                    break;
+                case Mode::TONE:
+                    fp8q24_t low = lr_.processLow(in[i]);
+                    fp8q24_t high = lr_.processHigh(in[i]);
+                    if (toneMode_ == ToneMode::HIGHPASS_WET) {
                         wet = high;
                         dry = low;
                     } else {
@@ -65,23 +84,22 @@ class Mixer {
                         dry = high;
                     }
                     break;
-                case BYPASS:
-                    dry = in[i];
-                    wet = 0;
-                    break;
             }
             
             // send the wet to send
             send[i] = wet;
             // send the dry through the delay line
+#if USE_DELAY_LINE
             dry = delay_.process(dry);
+#endif
             
             // mix the dry and the return
-            fp8u24_t r = mode_ == BYPASS ? 0 : recv[i]; // read from recv
+            fp8q24_t r = mode_ == Mode::BYPASS ? 0 : recv[i]; // read from recv
             if (inverted_) {
                 r = -(r); // invert if phase inversion enabled
             }
-            out[i] = fpt_mul(in[i], FP_ONE-mix_) + fpt_mul(r, mix_);
+            // TODO: make more efficent
+            out[i] = fpt_mul(vol_, fpt_mul(dry, FPT_ONE-mix_) + fpt_mul(r, mix_));
         }
     }
 

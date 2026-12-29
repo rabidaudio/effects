@@ -30,19 +30,25 @@ private:
     NewProjectAudioProcessor& audioProcessor;
     
     juce::Slider mixSlider;
-    juce::ComboBox modeSelect;
+    juce::Slider effectSlider;
+    juce::Slider volumeSlider;
     
+    juce::ComboBox modeSelect;
     juce::ComboBox directionSelect;
-    juce::Slider cutoffSlider;
+    juce::ToggleButton invertedButton;
+    
 
     using SliderAttachment = juce::AudioProcessorValueTreeState::SliderAttachment;
     using ComboBoxAttachment = juce::AudioProcessorValueTreeState::ComboBoxAttachment;
+    using ButtonAttachment = juce::AudioProcessorValueTreeState::ButtonAttachment;
 
     std::unique_ptr<SliderAttachment> mixAttachment;
-    std::unique_ptr<ComboBoxAttachment> modeAttachment;
+    std::unique_ptr<SliderAttachment> effectAttachment;
+    std::unique_ptr<SliderAttachment> volumeAttachment;
     
-    std::unique_ptr<SliderAttachment> cutoffAttachment;
+    std::unique_ptr<ComboBoxAttachment> modeAttachment;
     std::unique_ptr<ComboBoxAttachment> directionAttachment;
+    std::unique_ptr<ButtonAttachment> invertedAttachment;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (NewProjectAudioProcessorEditor)
 };

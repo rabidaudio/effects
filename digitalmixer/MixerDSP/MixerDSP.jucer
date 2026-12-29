@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <JUCERPROJECT id="ZkI9XN" name="MixerDSP" projectType="audioplug" useAppConfig="0"
-              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" headerPath="../../../DigitalMixer/">
   <MAINGROUP id="slqkWO" name="MixerDSP">
     <GROUP id="{36BEB1B6-8D2E-B110-7D51-897C61622B16}" name="Source">
-      <FILE id="vmgCMy" name="DSP.cpp" compile="1" resource="0" file="Source/DSP.cpp"/>
-      <FILE id="eEg9Gg" name="DSP.h" compile="0" resource="0" file="Source/DSP.h"/>
+      <FILE id="TAUpMZ" name="DelayLine.h" compile="0" resource="0" file="../DigitalMixer/DelayLine.h"/>
+      <FILE id="SuJOxp" name="fptc.h" compile="0" resource="0" file="../DigitalMixer/fptc-lib/src/fptc.h"/>
+      <FILE id="ukYB8w" name="fp8q24.h" compile="0" resource="0" file="../DigitalMixer/fp8q24.h"/>
+      <FILE id="zIIGv5" name="Mixer.h" compile="0" resource="0" file="../DigitalMixer/Mixer.h"/>
+      <FILE id="sAV23a" name="LinkwitzRileyFilter.h" compile="0" resource="0"
+            file="../DigitalMixer/LinkwitzRileyFilter.h"/>
+      <FILE id="MWe0VW" name="SecondOrderFilter.h" compile="0" resource="0"
+            file="../DigitalMixer/SecondOrderFilter.h"/>
       <FILE id="F5YCMo" name="PluginProcessor.cpp" compile="1" resource="0"
             file="Source/PluginProcessor.cpp"/>
       <FILE id="p9nGJ6" name="PluginProcessor.h" compile="0" resource="0"

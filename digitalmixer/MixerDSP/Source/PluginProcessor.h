@@ -11,7 +11,7 @@
 #include <JuceHeader.h>
 #include <assert.h>
 
-#include "DSP.h"
+#include "Mixer.h"
 
 //==============================================================================
 /**
@@ -62,7 +62,12 @@ private:
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (NewProjectAudioProcessor)
 
-    App app_;
+    Mixer mixer_;
+    double sampleRate_;
+    fp8q24_t inbuf_[512];
+    fp8q24_t sendbuf_[512];
+    fp8q24_t outbuf_[512];
+    fp8q24_t recvbuf_[512];
     
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 };

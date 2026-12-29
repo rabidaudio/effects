@@ -2,7 +2,7 @@
 
 #include "fp8q24.h"
 
-<template unsigned int DELAY_SAMPLES>
+template <unsigned int DELAY_SAMPLES>
 class DelayLine {
     private:
         fp8q24_t buf_[DELAY_SAMPLES];
@@ -18,6 +18,8 @@ class DelayLine {
         }
 
         fp8q24_t process(fp8q24_t in) {
+            if (DELAY_SAMPLES == 0) return in;
+
             fp8q24_t out = buf_[idx_];
             buf_[idx_] = in;
             idx_++;

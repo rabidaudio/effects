@@ -100,14 +100,15 @@ void NewProjectAudioProcessor::prepareToPlay (double sampleRate, int samplesPerB
 {
     // Use this method as the place to do any pre-playback
     // initialisation that you need..
-    app_.prepare(sampleRate, samplesPerBlock);
+    sampleRate_ = sampleRate;
+    mixer_.setup();
 }
 
 void NewProjectAudioProcessor::releaseResources()
 {
     // When playback stops, you can use this as an opportunity to free up any
     // spare memory, etc.
-    app_.cleanup();
+    mixer_.cleanup();
 }
 
 #ifndef JucePlugin_PreferredChannelConfigurations
@@ -144,22 +145,41 @@ void NewProjectAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
     
     // TODO: hold pointers instead
     float mix = apvts.getRawParameterValue ("mix")->load();
-    Mode mode = (Mode) apvts.getRawParameterValue ("mode")->load();
-    
     float cutoff = apvts.getRawParameterValue("cutoff")->load();
-    ToneMixerDirection direction = (ToneMixerDirection) apvts.getRawParameterValue ("direction")->load();
+    float vol = apvts.getRawParameterValue("volume")->load();
     
-    app_.setMix(mix);
-    app_.setMode(mode);
-    app_.setCutoff(cutoff);
-    app_.setToneDirection(direction);
+    Mode mode = (Mode) apvts.getRawParameterValue ("mode")->load();
+    ToneMode direction = (ToneMode) apvts.getRawParameterValue ("direction")->load();
+    bool inverted = apvts.getRawParameterValue("inverted")->load();
     
-    app_.processBlock(
-                                buffer.getReadPointer(0 % totalNumInputChannels),
-                                buffer.getWritePointer(0 % totalNumOutputChannels),
-                                buffer.getReadPointer(1 % totalNumInputChannels),
-                                buffer.getWritePointer(1 % totalNumOutputChannels),
-                                buffer.getNumSamples());
+    mixer_.setMix(fl2fpt(mix));
+    mixer_.setMode(mode);
+    mixer_.setInverted(inverted);
+    mixer_.setCutoff(fl2fpt( cutoff / sampleRate_ ));
+    mixer_.setToneMode(direction);
+    mixer_.setVolume(fl2fpt(vol));
+    
+    // JUCE only supports float, so manually map float data to our own fixed point buffers
+//    const float* inbuf = buffer.getReadPointer(0 % totalNumInputChannels);
+    float* sendbuf = buffer.getWritePointer(0 % totalNumOutputChannels);
+//    const float* recvbuf = buffer.getReadPointer(1 % totalNumInputChannels);
+    float* outbuf = buffer.getWritePointer(1 % totalNumOutputChannels);
+    
+    for (int i = 0; i < buffer.getNumSamples(); i++) {
+//        inbuf_[i] = fl2fpt(inbuf[i]);
+//        recvbuf_[i] = fl2fpt(recvbuf[i]);
+        // STOPSHIP: put sine on the input channel, noise on the recv channel
+        inbuf_[i] = fl2fpt(sin(2.0f * 3.141f * 440.0f / sampleRate_ * i)); // TODO not quite right
+        recvbuf_[i] = (fp8q24_t) random() >> 9;
+//        recvbuf_[i] = inbuf_[i];
+    }
+    
+    mixer_.processBlock(inbuf_, sendbuf_, recvbuf_, outbuf_, buffer.getNumSamples());
+    
+    for (int i = 0; i < buffer.getNumSamples(); i++) {
+        sendbuf[i] = fpt2fl(sendbuf_[i]);
+        outbuf[i] = fpt2fl(outbuf_[i]);
+    }
 }
 
 //==============================================================================
@@ -207,22 +227,6 @@ juce::AudioProcessorValueTreeState::ParameterLayout NewProjectAudioProcessor::cr
         0.5f                             // Default value
     ));
     
-    layout.add (std::make_unique<juce::AudioParameterInt> (
-        juce::ParameterID { "mode", 1 }, // Parameter ID + version hint
-        "Mode",                          // Display name
-        1,                            // Minimum value
-        3,                            // Maximum value
-        2                             // Default value
-    ));
-    
-    layout.add (std::make_unique<juce::AudioParameterInt> (
-        juce::ParameterID { "direction", 1 }, // Parameter ID + version hint
-        "Tone Direction",                          // Display name
-        1,                            // Minimum value
-        2,                            // Maximum value
-        1                             // Default value
-    ));
-    
     layout.add (std::make_unique<juce::AudioParameterFloat> (
         juce::ParameterID { "cutoff", 1 }, // Parameter ID + version hint
         "Cutoff",                          // Display name
@@ -231,6 +235,35 @@ juce::AudioProcessorValueTreeState::ParameterLayout NewProjectAudioProcessor::cr
         100.0f                             // Default value
     ));
     
+    layout.add (std::make_unique<juce::AudioParameterFloat> (
+        juce::ParameterID { "volume", 1 }, // Parameter ID + version hint
+        "Volume",                          // Display name
+        0.0f,                            // Minimum value
+        2.0f,                            // Maximum value
+        0.01f                             // Default value
+    ));
+    
+    layout.add (std::make_unique<juce::AudioParameterInt> (
+        juce::ParameterID { "mode", 1 }, // Parameter ID + version hint
+        "Mode",                          // Display name
+        1,                            // Minimum value
+        3,                            // Maximum value
+        (int)Mode::BYPASS                             // Default value
+    ));
+    
+    layout.add (std::make_unique<juce::AudioParameterBool> (
+        juce::ParameterID { "inverted", 1 }, // Parameter ID + version hint
+        "Inverted Phase",                          // Display name
+        false // Default value
+    ));
+    
+    layout.add (std::make_unique<juce::AudioParameterInt> (
+        juce::ParameterID { "direction", 1 }, // Parameter ID + version hint
+        "Tone Direction",                          // Display name
+        1,                            // Minimum value
+        2,                            // Maximum value
+        (int)ToneMode::HIGHPASS_WET                             // Default value
+    ));
 
     return layout;
 }

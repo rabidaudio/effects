@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <stdint.h>
+
 #define FPT_BITS 32
 #define FPT_WBITS 8
 #include "fptc-lib/src/fptc.h"

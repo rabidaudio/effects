@@ -9,7 +9,7 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 
-#include "DSP.h"
+#include "Mixer.h"
 
 //==============================================================================
 NewProjectAudioProcessorEditor::NewProjectAudioProcessorEditor (NewProjectAudioProcessor& p)
@@ -18,29 +18,37 @@ NewProjectAudioProcessorEditor::NewProjectAudioProcessorEditor (NewProjectAudioP
     mixSlider.setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
     mixSlider.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 60, 20);
     addAndMakeVisible (mixSlider);
-
     mixAttachment = std::make_unique<SliderAttachment> (audioProcessor.apvts, "mix", mixSlider);
+    
+    effectSlider.setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
+    effectSlider.setRange(10.0f, 10000.0f);
+    effectSlider.setSkewFactorFromMidPoint(1000.0f);
+    effectSlider.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 60, 20);
+    addAndMakeVisible (effectSlider);
+    effectAttachment = std::make_unique<SliderAttachment> (audioProcessor.apvts, "cutoff", effectSlider);
+    
+    volumeSlider.setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
+    volumeSlider.setRange(0.0f, 2.0f);
+    volumeSlider.setSkewFactorFromMidPoint(0.5f);
+    volumeSlider.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 60, 20);
+    addAndMakeVisible (volumeSlider);
+    volumeAttachment = std::make_unique<SliderAttachment> (audioProcessor.apvts, "volume", volumeSlider);
 
-    modeSelect.addItem("Bypass", (int) Mode::MODE_BYPASS);
-    modeSelect.addItem("Normal", (int) Mode::MODE_NORMAL);
-    modeSelect.addItem("Tone", (int) Mode::MODE_TONE);
-    modeSelect.setSelectedId((int) Mode::MODE_NORMAL);
+    modeSelect.addItem("Bypass", (int) Mode::BYPASS);
+    modeSelect.addItem("Normal", (int) Mode::NORMAL);
+    modeSelect.addItem("Tone", (int) Mode::TONE);
+    modeSelect.setSelectedId((int) Mode::NORMAL);
     addAndMakeVisible (modeSelect);
     modeAttachment = std::make_unique<ComboBoxAttachment> (audioProcessor.apvts, "mode", modeSelect);
-    
-    cutoffSlider.setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
-    cutoffSlider.setRange(10.0f, 10000.0f);
-    cutoffSlider.setSkewFactorFromMidPoint(1000.0f);
-    cutoffSlider.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 60, 20);
-    addAndMakeVisible (cutoffSlider);
 
-    cutoffAttachment = std::make_unique<SliderAttachment> (audioProcessor.apvts, "cutoff", cutoffSlider);
-
-    directionSelect.addItem("HighWet", (int) ToneMixerDirection::HIGH_PASS_WET);
-    directionSelect.addItem("LowWet", (int) ToneMixerDirection::LOW_PASS_WET);
-    directionSelect.setSelectedId((int) ToneMixerDirection::HIGH_PASS_WET);
+    directionSelect.addItem("HighWet", (int) ToneMode::HIGHPASS_WET);
+    directionSelect.addItem("LowWet", (int) ToneMode::LOWPASS_WET);
+    directionSelect.setSelectedId((int) ToneMode::HIGHPASS_WET);
     addAndMakeVisible (directionSelect);
     directionAttachment = std::make_unique<ComboBoxAttachment> (audioProcessor.apvts, "direction", directionSelect);
+    
+    addAndMakeVisible (invertedButton);
+    invertedAttachment = std::make_unique<ButtonAttachment> (audioProcessor.apvts, "inverted", invertedButton);
     
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
@@ -66,8 +74,18 @@ void NewProjectAudioProcessorEditor::resized()
 {
     // This is generally where you'll want to lay out the positions of any
     // subcomponents in your editor..
-    mixSlider.setBounds (50, 50, 100, 120);
-    modeSelect.setBounds (50, 200, 100, 30);
-    cutoffSlider.setBounds(200, 50, 100, 120);
-    directionSelect.setBounds(200, 200, 100, 30);
+    int offsetx = 50;
+    int offsety = 50;
+    
+    int sliderw = 100;
+    int sliderh = 120;
+    mixSlider.setBounds (offsetx + 0*sliderw, offsety, sliderw, sliderh);
+    effectSlider.setBounds (offsetx + 1*sliderw, offsety, sliderw, sliderh);
+    volumeSlider.setBounds (offsetx + 2*sliderw, offsety, sliderw, sliderh);
+    
+    int combox = 100;
+    int comboy = 30;
+    modeSelect.setBounds (offsetx + 0*combox, offsety + sliderh, combox, comboy);
+    directionSelect.setBounds (offsetx + 1*combox, offsety + sliderh, combox, comboy);
+    invertedButton.setBounds (offsetx + 2*combox, offsety + sliderh, combox, comboy);
 }

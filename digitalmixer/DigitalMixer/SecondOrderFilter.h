@@ -73,7 +73,7 @@ class SecondOrderFilter {
     private:
     void computeCoefficents() {
         fp8q24_t omega = fpt_mul(FPT_TWO_PI, cutoff_); // w_c=2*pi*f_c
-        fp8q24_t alpha = fpt_div(fpt_sin(omega), fpt_mul(FPT_TWO, q_)); // a = sin(w_c) / (2 * Q)
+        fp8q24_t alpha = q_ == FPT_TWO ? omega : fpt_div(fpt_sin(omega), fpt_mul(FPT_TWO, q_)); // a = sin(w_c) / (2 * Q)
         
         fp8q24_t a0_ = FPT_ONE + alpha;
         fp8q24_t cosW = fpt_cos(omega);
