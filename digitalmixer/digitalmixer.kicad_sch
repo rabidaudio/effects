@@ -5,7 +5,7 @@
 	(uuid "af293968-c150-4aae-8b2f-eff0941844da")
 	(paper "A4")
 	(lib_symbols)
-	(text "Overview:\nall digital mixer pedal\nprototyped dsp in software\nTI codec + dsPIC\n24bit I2S @ 48kHz, Codec host, syncronized ADC+DAC clocks\nfp8q24\n\nquestions:\n- 2 SPI channels or 1? surely BCLK and LRCLK are the same??\n- Clock setup: internal RC vs crystal? PPL -> 160MHz, 24MHz codec master clock, 50 instructions per sample?\n- 1x gain sufficent?? guitar pedals tend towards line level output?\n  - don't want to add more opamps. 2 on dsPIC, but out of pins\n- 9V opamp power or separate negative charge pump?\n- DMA setup?\n- DSP code?\n- layer stackup: digital, gnd, pwr, analog\n- pin mapping?"
+	(text "Overview:\nall digital mixer pedal\nprototyped dsp in software\nTI codec + dsPIC\n24bit I2S @ 48kHz, Codec host, syncronized ADC+DAC clocks\nfp8q24\n\nquestions:\n- i2s in and out required 2 SPI channels or 1? surely BCLK and LRCLK are the same??\n- Clock setup: internal RC vs crystal? PPL -> 160MHz, 24MHz codec master clock (64 oversampling @ 48kHz)\n- 1x gain sufficent?? guitar pedals tend towards line level output?\n  - don't want input impedance less than 100k\n  - don't want to add more opamps. 2 on dsPIC, but out of pins\n- DMA setup?\n- DSP code?\n- layer stackup: digital, gnd, pwr, analog\n- pin mapping?"
 		(exclude_from_sim no)
 		(at 163.83 53.34 0)
 		(effects
@@ -16,7 +16,7 @@
 		)
 		(uuid "3dd8b448-79e1-4394-9c9a-251de0fa04d3")
 	)
-	(text "TODO: mini pedal:\nconcept being can be put under board or attached to another pedal\nsame software, fewer inputs\nstereo in/out jacks with special low-profile stereo-dual mono adapter cables"
+	(text "TODO: mini pedal:\nconcept being can be put under board or attached to another pedal\nsame software, fewer inputs\nstereo in/out jacks with special low-profile stereo-dual mono adapter cables\n\nIf too tight:\nseparate software versions for each mode. Saves 2 pots, one switch"
 		(exclude_from_sim no)
 		(at 99.06 119.38 0)
 		(effects
