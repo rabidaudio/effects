@@ -2,15 +2,21 @@
 
 #include "fp8q24.h"
 #include "LinkwitzRileyFilter.h"
-#include "DelayLine.h"
 
 #define USE_DELAY_LINE 1
 #define USE_LR4 0
 
+#if USE_DELAY_LINE
+
+#ifndef AUDIO_BLOCK_SIZE
+#define AUDIO_BLOCK_SIZE 512
+#endif
+
+#include "DelayLine.h"
+#endif // USE_DELAY_LINE
+
 enum class Mode { BYPASS = 1, NORMAL = 2, TONE = 3 };
 enum class ToneMode { HIGHPASS_WET = 1, LOWPASS_WET = 2 };
-
-#define BLOCK_SIZE 512 // TODO
 
 class Mixer {
     private:
@@ -22,14 +28,14 @@ class Mixer {
         fp8q24_t cutoff_;
 
 #if USE_LR4
-        LinkwitzRiley4Filter lr_;
+        LR4Filter lr_;
 #else
-        LinkwitzRiley2Filter lr_;
+        LR2Filter lr_;
 #endif
     
 #if USE_DELAY_LINE
         // TODO: is this right??
-        DelayLine<2*BLOCK_SIZE> delay_;
+        DelayLine<2*AUDIO_BLOCK_SIZE> delay_;
 #endif
     public:
 

@@ -6,12 +6,12 @@
 // LR2 is two cascaded 1st order filters, or eqivalently
 // 1 second-order filter at Q=0.5. To correct for the phase
 // shift, one of the sides must be inverted.
-class LinkwitzRiley2Filter {
+class LR2Filter {
     private:
         SecondOrderFilter lp_, hp_;
 
     public:
-        LinkwitzRiley2Filter() {
+        LR2Filter() {
             lp_.setFilterType(LOW_PASS);
             lp_.setQ(FPT_ONE_HALF);
             hp_.setFilterType(HIGH_PASS);
@@ -35,13 +35,13 @@ class LinkwitzRiley2Filter {
 // LR4 is two cascaded 2nd order butterworth filters.
 // They are 360 degrees out of phase (i.e. in phase but
 // the lowpass side is delayed one period)
-class LinkwitzRiley4Filter {
+class LR4Filter {
     private:
         // TODO: could share coefficents between cascaded filters
         SecondOrderFilter lp1_, lp2_, hp1_, hp2_;
 
     public:
-        LinkwitzRiley4Filter() {
+        LR4Filter() {
             lp1_.setFilterType(LOW_PASS);
             lp2_.setFilterType(LOW_PASS);
             hp1_.setFilterType(HIGH_PASS);

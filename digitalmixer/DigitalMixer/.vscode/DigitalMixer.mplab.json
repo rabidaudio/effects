@@ -3,9 +3,11 @@
     "configurations": [
         {
             "name": "default",
-            "id": "conf1",
+            "id": "",
             "device": "dsPIC33AK128MC102",
             "imagePath": "./out/DigitalMixer/default.elf",
+            "toolProperties": "default-tool-base",
+            "tool": "PICkit 5",
             "packs": [
                 {
                     "name": "dsPIC33AK-MC_DFP",
@@ -23,6 +25,11 @@
             "type": "toolchain",
             "provider": "microchip.toolchains:xc-dsc@4.00.00",
             "properties": {}
+        },
+        {
+            "name": "default-tool-base",
+            "type": "tool",
+            "properties": {}
         }
     ],
     "fileSets": [
@@ -31,8 +38,19 @@
             "files": [
                 {
                     "include": "**/*",
-                    "exclude": "**/@(build|_build|out|cmake|.vscode)/**/*"
-                }
+                    "exclude": "**/@(build|_build|out|cmake|.vscode|tests)/**/*"
+                },
+                "config.mcc/mcc_generated_files/system/src/clock.c",
+                "config.mcc/mcc_generated_files/system/src/config_bits.c",
+                "config.mcc/mcc_generated_files/system/src/dmt_asm.s",
+                "config.mcc/mcc_generated_files/system/src/dmt.c",
+                "config.mcc/mcc_generated_files/system/src/where_was_i.s",
+                "config.mcc/mcc_generated_files/system/src/traps.c",
+                "config.mcc/mcc_generated_files/system/src/interrupt.c",
+                "config.mcc/main.c",
+                "config.mcc/mcc_generated_files/system/src/system.c",
+                "config.mcc/mcc_generated_files/system/src/pins.c",
+                "config.mcc/mcc_generated_files/system/src/reset.c"
             ]
         }
     ]
