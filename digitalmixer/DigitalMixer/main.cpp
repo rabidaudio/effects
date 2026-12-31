@@ -1,7 +1,6 @@
 #include <xc.h>      // device registers
 
 #include "fp8q24.h"
-#include "pcm3060.h"
 
 #define SAMPLE_RATE 48000 // Hz
 #define AUDIO_BLOCK_SIZE 32 // TODO: what is a good value?
@@ -15,6 +14,9 @@
 
 // NOTE: LED pins are shared with debugging pins
 #define LEDS_ENABLED !(DEBUG)
+
+#include "pcm3060.h"
+#include "Mixer.h"
 
 // NOTE: could pre-compute for 16k...
 // unified memory bus, just declare LUTs with const
@@ -30,10 +32,12 @@
 // }
 
 // left channel, then right channel. 24bit signed integer samples
-volatile uint32_t audioInBuffer[AUDIO_BLOCK_SIZE*2];
-volatile uint32_t audioOutBuffer[AUDIO_BLOCK_SIZE*2];
+#define AUDIO_BUF_SIZE (AUDIO_BLOCK_SIZE*2) // TODO: x2 for double buffer?
+volatile uint32_t audioInBuffer[AUDIO_BUF_SIZE];
+volatile uint32_t audioOutBuffer[AUDIO_BUF_SIZE];
 
 PCM3060 codec;
+Mixer mixer;
 
 void configureClocks();
 void configurePins();
@@ -51,26 +55,57 @@ int main() {
     // Timer?
     configurePinMappings();
     // configureDMA();
+
+    mixer.setup();
+    // read inputs and initial configure mixer
+
     // configureCodec();
-            
-    // enable codec
-    // configure codec (via SPI3)
-        // Codec master mode, 512 fs
-        // 24bit I2S
-        // oversampling
-        // inversion (doesn't need to be done in software....)
-        // de-emphasis @ 48khz mode
 
     // timer to trigger ADC and GPIO reads
     // Alternatively: read at start of process block (with DMA configured to load from ADC)
 
-    // TODO: how to avoid partial writes when reconfiguring params? ping pong of config values?
+    // TODO: measure ADC sample time
+    // TODO: measure filter coefficent compute time
+    // TODO: measure audio block compute time (populate in buffers with random data, then switch)
+    // can perform these in loops, toggling output pin, and measure frequency
+
+    // TODO: how to safely update mixer configuration without partial writes?
+    // particularly with slow filter coefficent computation
+    // expose filter coefficent set function
+    //      e.g. `static void computeCoefficents(FilterType type, fp8q24_t q, fp8q24_t cutoff, fp8q24_t* out)`
+    // create struct for all settings and double buffer
 
     while(1) {
         
     }
 
     return 0;
+}
+
+// TODO: invoke from DMA block complete interrupt
+void onAudioBlockReady() {
+    // TODO: disable interrupts
+    // TODO: make any DMA changes to prepare for the next block
+
+    // TODO: update mixer configuration
+
+    // convert samples to fixed point
+    for (size_t i = 0; i < AUDIO_BUF_SIZE; i++) {
+        audioInBuffer[i] = s24_to_s32(audioInBuffer[i]);
+    }
+    fp8q24_t* inbuf = (fp8q24_t*) audioInBuffer + 0; // left in
+    fp8q24_t* recvbuf = (fp8q24_t*) audioInBuffer + AUDIO_BLOCK_SIZE; // right in
+    fp8q24_t* sendbuf = (fp8q24_t*) audioOutBuffer + 0; // left out
+    fp8q24_t* outbuf = (fp8q24_t*) audioOutBuffer + AUDIO_BLOCK_SIZE; // left out
+
+    mixer.processBlock(inbuf, sendbuf, recvbuf, outbuf, AUDIO_BLOCK_SIZE);
+
+    // convert samples back to i24
+    for (size_t i = 0; i < AUDIO_BUF_SIZE; i++) {
+        audioOutBuffer[i] = (uint32_t) fpt_clamp(audioOutBuffer[i], FPT_MINUS_ONE, FPT_ONE);
+    }
+
+    // TODO: reenable interrupts
 }
 
 void configureClocks() {

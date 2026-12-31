@@ -1,3 +1,5 @@
+#pragma once
+
 #include <xc.h>
 
 // handle resets
