@@ -1249,6 +1249,156 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Jumper:Jumper_2_Small_Bridged"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Jumper_2_Small_Bridged"
+				(at 0 -2.286 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Jumper, 2-pole, small symbol, bridged"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "Jumper SPST"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Jumper_2_Small_Bridged_0_0"
+				(circle
+					(center -1.016 0)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.016 0)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Small_Bridged_0_1"
+				(arc
+					(start -0.762 0.254)
+					(mid 0 0.5696)
+					(end 0.762 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Small_Bridged_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.27)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.27)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Oscillator:ECS-2520MV-xxx-xx"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -2482,37 +2632,6 @@
 		)
 		(uuid "2390c30f-63ea-476b-838f-6c95e71d4d39")
 	)
-	(text "optional"
-		(exclude_from_sim no)
-		(at 153.67 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "333f4c20-2c35-4e3b-9a77-f82ae19036f5")
-	)
-	(text "TODO: could AND these?\ncould keep codec reset\nuntil both plugged"
-		(exclude_from_sim no)
-		(at 170.18 77.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "357fc279-1660-4642-8e40-ada05a49adb7")
-	)
-	(text "TODO: if not room for pin,\ncould be long press footsw"
-		(exclude_from_sim no)
-		(at 170.18 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "5adbd3a9-89ee-4b59-898b-d771701a9aac")
-	)
 	(text "SPI mode"
 		(exclude_from_sim no)
 		(at 227.33 97.79 0)
@@ -2522,17 +2641,6 @@
 			)
 		)
 		(uuid "71c77465-0de6-466d-a1ee-9a325d01da06")
-	)
-	(text "TODO: could we drop this pin?"
-		(exclude_from_sim no)
-		(at 134.62 107.95 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "730e31a3-8b62-409d-9e0a-fa163bad4672")
 	)
 	(text "296-38201-1-ND"
 		(exclude_from_sim no)
@@ -2796,6 +2904,12 @@
 		(uuid "7d6dcd32-f714-4021-bfa7-fa0ca259dfaa")
 	)
 	(junction
+		(at 204.47 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "83dcc0a5-40c9-49db-858c-e724f9c6c5ae")
+	)
+	(junction
 		(at 237.49 135.89)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2884,6 +2998,10 @@
 		(uuid "083c1011-cccf-4eea-b4b6-a3be8a54f9fc")
 	)
 	(no_connect
+		(at 148.59 80.01)
+		(uuid "5699e69e-54c2-466e-af6a-489e96c1e128")
+	)
+	(no_connect
 		(at 255.27 109.22)
 		(uuid "5cd17e30-7dd8-4fba-bb8f-90605638ac20")
 	)
@@ -2892,7 +3010,7 @@
 		(uuid "949b1960-cfc0-450b-8d93-d91fd1b522ec")
 	)
 	(no_connect
-		(at 124.46 74.93)
+		(at 148.59 73.66)
 		(uuid "a7e182a5-d674-4369-946a-b3df1ce73200")
 	)
 	(no_connect
@@ -2955,7 +3073,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 93.98) (xy 229.87 93.98)
+			(xy 201.93 93.98) (xy 204.47 93.98)
 		)
 		(stroke
 			(width 0)
@@ -3145,6 +3263,16 @@
 	)
 	(wire
 		(pts
+			(xy 204.47 93.98) (xy 229.87 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21d3fbf5-dd52-4e6e-b311-dfb2b240523a")
+	)
+	(wire
+		(pts
 			(xy 106.68 110.49) (xy 99.06 110.49)
 		)
 		(stroke
@@ -3302,16 +3430,6 @@
 			(type default)
 		)
 		(uuid "329c1769-138c-4e88-a613-af1d048bf673")
-	)
-	(wire
-		(pts
-			(xy 115.57 107.95) (xy 111.76 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "32ed357f-1814-46e3-9f7c-85d9b3695aad")
 	)
 	(wire
 		(pts
@@ -3725,6 +3843,16 @@
 	)
 	(wire
 		(pts
+			(xy 204.47 92.71) (xy 204.47 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c9e1916-f32e-4864-9786-31188229ff91")
+	)
+	(wire
+		(pts
 			(xy 101.6 128.27) (xy 101.6 120.65)
 		)
 		(stroke
@@ -3785,7 +3913,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 97.79) (xy 99.06 97.79)
+			(xy 99.06 97.79) (xy 115.57 97.79)
 		)
 		(stroke
 			(width 0)
@@ -3922,6 +4050,16 @@
 			(type default)
 		)
 		(uuid "8c1c0366-9a6f-4a84-b3a4-f329e27bc468")
+	)
+	(wire
+		(pts
+			(xy 204.47 85.09) (xy 204.47 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d4d48f7-0333-4bc4-9fc0-e9d2b61d59fb")
 	)
 	(wire
 		(pts
@@ -4442,16 +4580,6 @@
 			(type default)
 		)
 		(uuid "cff5602c-e038-483c-9569-73e9c78ba298")
-	)
-	(wire
-		(pts
-			(xy 111.76 107.95) (xy 111.76 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d02f803d-bac1-437a-aebe-fca9e514c8dd")
 	)
 	(wire
 		(pts
@@ -13541,28 +13669,6 @@
 			)
 		)
 	)
-	(global_label "DI_OUT_RECV_DETECT"
-		(shape input)
-		(at 147.32 80.01 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0a2055c1-bf9f-4478-bfbf-d0240776a47a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.2622 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "CTRL_SS"
 		(shape input)
 		(at 222.25 91.44 180)
@@ -14137,7 +14243,7 @@
 	)
 	(global_label "DI_MODE"
 		(shape input)
-		(at 146.05 85.09 0)
+		(at 115.57 97.79 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -14147,7 +14253,7 @@
 		)
 		(uuid "6563b844-c287-4803-8cec-0e2029eba2f9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 157.0785 85.09 0)
+			(at 126.5985 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14179,9 +14285,9 @@
 			)
 		)
 	)
-	(global_label "DO_~{ADC_ENABLE}"
+	(global_label "DI_PLUG_DETECT"
 		(shape input)
-		(at 115.57 107.95 0)
+		(at 148.59 80.01 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -14189,9 +14295,9 @@
 			)
 			(justify left)
 		)
-		(uuid "731cd458-4b69-4797-bda3-3b6d1a76a79b")
+		(uuid "73fc66e0-9007-410b-9daa-2ab121acaae8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 133.7347 107.95 0)
+			(at 167.057 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14379,7 +14485,7 @@
 	)
 	(global_label "DO_~{ADC_ENABLE}"
 		(shape input)
-		(at 224.79 93.98 180)
+		(at 201.93 93.98 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -14389,7 +14495,7 @@
 		)
 		(uuid "ac85f59a-4320-4cf2-af1f-19abc0d78614")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 206.6253 93.98 0)
+			(at 183.7653 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14533,7 +14639,7 @@
 	)
 	(global_label "PWM_LED_G"
 		(shape input)
-		(at 124.46 74.93 0)
+		(at 148.59 73.66 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -14543,29 +14649,7 @@
 		)
 		(uuid "e69ffab7-6aba-4669-a465-e60d20725ac6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 138.2703 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "DI_IN_SEND_DETECT"
-		(shape input)
-		(at 147.32 76.2 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "eeeb49da-5da7-47d4-bdaf-0687ce81cbd9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 168.7503 76.2 0)
+			(at 162.4003 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14820,6 +14904,72 @@
 			(project "digitalmixer"
 				(path "/af293968-c150-4aae-8b2f-eff0941844da/6b664928-0566-46ab-a4ce-a93b33ec8917"
 					(reference "CU6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VDD")
+		(at 204.47 85.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "08733fd7-6639-46f2-866b-b729652845b5")
+		(property "Reference" "#PWR063"
+			(at 204.47 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VDD"
+			(at 204.47 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VDD\""
+			(at 204.47 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0c79e70b-392b-4050-9976-26edf1ca0208")
+		)
+		(instances
+			(project "digitalmixer"
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6b664928-0566-46ab-a4ce-a93b33ec8917"
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -17409,6 +17559,76 @@
 			(project "digitalmixer"
 				(path "/af293968-c150-4aae-8b2f-eff0941844da/6b664928-0566-46ab-a4ce-a93b33ec8917"
 					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:Jumper_2_Small_Bridged")
+		(at 204.47 90.17 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f40e2f3b-b7ca-47ff-92e2-a59a3bfafd1f")
+		(property "Reference" "JP1"
+			(at 205.74 88.8999 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "~{RST}"
+			(at 205.74 91.4399 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 204.47 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Jumper, 2-pole, small symbol, bridged"
+			(at 204.47 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "dbd3c294-3fd3-4887-9019-b11ef9510035")
+		)
+		(pin "1"
+			(uuid "34aeaa1c-21d5-4243-a5ba-a800e5ecb239")
+		)
+		(instances
+			(project ""
+				(path "/af293968-c150-4aae-8b2f-eff0941844da/6b664928-0566-46ab-a4ce-a93b33ec8917"
+					(reference "JP1")
 					(unit 1)
 				)
 			)

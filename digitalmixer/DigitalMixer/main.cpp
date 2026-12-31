@@ -1,73 +1,57 @@
-#include <xc.h>      // dsPIC33AK128MC102 device registers
-#include <stdint.h>  // uint32_t
-
-#include <math.h>
+#include <xc.h>      // device registers
 
 #include "fp8q24.h"
+#include "pcm3060.h"
 
 #define SAMPLE_RATE 48000 // Hz
-#define AUDIO_BLOCK_SIZE 32
+#define AUDIO_BLOCK_SIZE 32 // TODO: what is a good value?
 
+// Are we using an external crystal oscillator or internal FRC ?
 #define EXTERNAL_OSC 0
 
+#ifndef DEBUG
+#define DEBUG 1
+#endif
+
+// NOTE: LED pins are shared with debugging pins
+#define LEDS_ENABLED !(DEBUG)
+
 // NOTE: could pre-compute for 16k...
-fp8q24_t mixer_adc_to_fpt(uint32_t adcSample) {
-    // convert 12-bit adc to a cutoff frequency representing 10Hz to 10kHz
-    // this is 3 decades
-    // here floating point is okay because reading the controls and updating
-    // the settings is much lower priority than the audio and will be interrupted
-    float decade = (float)adcSample * 3.0 / (float) 4095;
-    float freq = pow(10, decade);
-    float ratio = freq / (float) SAMPLE_RATE;
-    return fl2fpt(ratio);
-}
+// unified memory bus, just declare LUTs with const
+// fp8q24_t mixer_adc_to_fpt(uint32_t adcSample) {
+//     // convert 12-bit adc to a cutoff frequency representing 10Hz to 10kHz
+//     // this is 3 decades
+//     // here floating point is okay because reading the controls and updating
+//     // the settings is much lower priority than the audio and will be interrupted
+//     float decade = (float)adcSample * 3.0 / (float) 4095;
+//     float freq = pow(10, decade);
+//     float ratio = freq / (float) SAMPLE_RATE;
+//     return fl2fpt(ratio);
+// }
+
+// left channel, then right channel. 24bit signed integer samples
+volatile uint32_t audioInBuffer[AUDIO_BLOCK_SIZE*2];
+volatile uint32_t audioOutBuffer[AUDIO_BLOCK_SIZE*2];
+
+PCM3060 codec;
 
 void configureClocks();
 void configurePins();
+void configureSPI();
+void configureADC();
+void configurePinMappings();
+void configureDMA();
+void configureCodec();
 
 int main() {
     configureClocks();
     configurePins();
-
-    // configure hardware
-        // SPI1, SPI2
-            // Audio Mode, I2S, Client, 24bit
-        // ADC
-            // AD1CON -- set up ADC1
-            // AD1CHxCON -- configure channel, map to pin
-            // disble ADC2
-        // Timer?
-    // configure pin mappings (PPS is for digital only)
-        // unlock
-        // map inputs to peripherals
-            // pin# -> periph bit (RPINRx)
-            // RPINR10: SPI1
-            // RPINR11: SPI2
-            // RPINR15: SPI3
-        // map peripherals to outputs
-            // periph num -> pin bit (RPORx)
-            // REFO -- refclk01
-            // PWMx LED control ?
-            // SPI
-        // re-lock
-    // configure DMA
-        // incoming
-            // Peripheral to memory
-            // Fixed to Block
-            // 4*BLOCK_SIZE bytes per trigger
-            // 1 byte per count
-            // continuous?
-        // outgoing
-            // Memory to peripheral
-            // Block to fixed
-            
-        // use Null Data Write mode?
-        // ping pong mode?
-        // Bit Manipulation -- automatic fp conversion?
-            // {[DMABUF XOR DMAINV] AND ~DMACLR} OR DMASET
-        // 13.5.4 Cascaded Operation (SPI Duplex Servicing) ?
-        // DMA completion interrupt:
-            // run audio processing code
+    configureSPI();
+    configureADC();
+    // Timer?
+    configurePinMappings();
+    // configureDMA();
+    // configureCodec();
             
     // enable codec
     // configure codec (via SPI3)
@@ -76,9 +60,6 @@ int main() {
         // oversampling
         // inversion (doesn't need to be done in software....)
         // de-emphasis @ 48khz mode
-
-    // DMA: load audio data in to registers of given block size (16? ~.3ms, 64? ~1ms),
-    // interrupt handler when full to run audio process block
 
     // timer to trigger ADC and GPIO reads
     // Alternatively: read at start of process block (with DMA configured to load from ADC)
@@ -185,8 +166,6 @@ void configureClocks() {
 void configurePins() {
     // TRISx input or output
     // ANSELx analog or digital
-        // 4 analog inputs, use AD1AN0, AD1AN1, AD1AN4, AD1AN5
-            // mix, effect, vol, expr
 
     // It is recommended to make the pin an output and drive to zero (TRISx = 0,LATx = 0) prior to
     // making the I/O pin an input (TRISx = 1); this will help in discharging the parasitic capacitance internal
@@ -212,5 +191,211 @@ void configurePins() {
     TRISBbits.TRISB3 = 1;
     ANSELBbits.ANSELB3 = 1;
 
-    // TODO: digital GPIOs
+    // digital GPIOs
+#if LEDS_ENABLED
+    // if non-debug build, set RA0 and RA1 as outputs
+    TRISAbits.TRISA0 = 0; // out
+    TRISAbits.TRISA1 = 0; // out
+#endif
+    // bypass switch(in) = RA3
+    TRISAbits.TRISA3 = 1; // in
+    // phase invert sw (in) = RB0
+    TRISBbits.TRISB0 = 1; // in
+    // expression pedal detect (in) = RB2
+    TRISBbits.TRISB2 = 1; // in
+    // mode sw (in) = RB4
+    TRISBbits.TRISB4 = 1; // in
+}
+
+void configureSPI() {
+    ///// SPI1 = audio codec
+
+    // TODO: disable interrupts
+    SPI1CON1bits.ON = 0; // disble before configuring
+    SPI1CON1 = 0; // reset
+    SPI1BRG = 0; // reset
+    SPI1BUF = 0; // clear the receive buffer. NOTE: SPIxBUF is a shared address for tx and rx buffers
+    SPI1CON1bits.ENHBUF = 0; // disable enhanced mode (FIFO is only 4 bytes? useless)
+    // TODO: if using interrupts (e.g. for DMA), some ceremony must be followed here.
+    // see data sheet page 1033-1034
+        // SPI1IMSKbits.SPIRBFEN = 1; 
+        // _SPI1RXIE = 1; 
+    SPI1STATbits.SPIROV = 0; // clear the overflow
+    SPI1CON1bits.AUDEN = 1; // enable audio mode
+    // audio mode = I2S
+    SPI1CON1bits.AUDMOD = 0b00;
+    SPI1CON1bits.FRMPOL = 0;
+    SPI1CON1bits.CKP = 1;
+    SPI1CON1bits.AUDMONO = 0; // stereo mode
+    SPI1CON1bits.MSTEN = 0; // client mode
+    // SPI1CON1bits.DISSDI = 1; // keep FIFO empty until DMA enabled. TODO set to zero after DMA ready
+    // 24-bit mode:
+    SPI1CON1bits.MODE16 = 1;
+    SPI1CON1bits.MODE32 = 1;
+
+    SPI1CON1bits.ON = 1; // enable
+
+
+    ///// SPI2 = codec config
+
+    // SPI is 16bit words: 0b0 + 7bit address + 8bit data. Max speed 25MHz
+    SPI2CON1bits.ON = 0; // disble before configuring
+    SPI2CON1 = 0; // reset
+    SPI2BRG = 0; // reset
+    SPI2BUF = 0; // clear the receive buffer. NOTE: SPIxBUF is a shared address for tx and rx buffers
+    // Clock source: Standard speed peripheral clock (syclk/2 = 80MHz)
+    SPI2CON1bits.MCLKEN = 0; // could switch to 1 for CLK9 for more control
+    SPI2BRG = 39; // F_SPICLK / (2 * (SPIxBRG+1)) = 1MHz
+    SPI2CON1bits.ENHBUF = 0;
+    SPI2STATbits.SPIROV = 0; // clear the overflow
+    // 16 bit mode
+    SPI2CON1bits.MODE16 = 1;
+    SPI2CON1bits.MODE32 = 0;
+    SPI2CON1bits.CKP = 0; // clock active high
+    SPI2CON1bits.CKE = 0; // transmit on clock rising edge
+    SPI2CON1bits.DISSDI = 1; // input pin not used, there's no response from the codec
+    SPI2CON1bits.FRMEN = 0; // disable frame mode
+    SPI2CON1bits.MSSEN = 1; // let the module drive ~SS
+    SPI2CON1bits.FRMPOL = 0; // active low
+
+    SPI2CON1bits.ON = 1; // enable
+}
+
+void configureADC() {
+    // ADC runs on CLK6
+
+    // configure mode
+    // in oversampling mode, TRG1SRC starts the inital conversion,
+    // and TRG2SRC handles the subsequent conversions
+    // ACCNUM samples will be accumulated, then ADnCHxIF interupt
+    // ACCBURST disables all other conversions until oversampling complete
+    
+    AD1CONbits.ON = 0; // disable
+
+    // NOTE: void pointer here is a hack to avoid type issues. All registers are
+    // the same despite being different structs
+    const void* channels[4] = { 
+        (void*) &AD1CH0CONbits,
+        (void*) &AD1CH1CONbits, 
+        (void*) &AD1CH2CONbits,
+        (void*) &AD1CH3CONbits };
+    // mix=AD1AN0=RA2
+    // effect=AD1AN1=RA4
+    // vol=AD1AN4=RB1
+    // expr=AD1AN5=RB3 // NOTE: only trigger AN5 when expression pedal detected
+    const uint8_t pins[4] = { 0, 1, 4, 5 };
+    for (size_t i = 0; i < 4; i++) {
+        AD1CH0CONBITS* bits = (AD1CH0CONBITS*) channels[i];
+
+        bits->MODE = 0b11; // oversampling mode
+        bits->ACCNUM = 0b11; // 256 samples, 16bit result
+        bits->ACCBRST = 1; // burst mode, get through all the conversions
+        bits->TRG1SRC = 0b00001; // triggered when ADnSWTRG is set
+        bits->TRG2SRC = 0b00010; // back-to-back
+        bits->DIFF = 0; // single-ended mode (unsigned results)
+        bits->NINSEL = 0; // single-ended (negative pin=gnd)
+        bits->CMPMOD = 0; // comparator disabled
+        bits->PINSEL = pins[i];
+        bits->SAMC = 0b011; // sampling time (6.5 TADs = 81nS)
+    }
+
+    AD1CONbits.MODE = 2; // run?? referenced in sample code and header but not register description...
+
+    // TODO: if all channels are triggered simultaneously, will it step through in order
+    // or always execute the highest priority channel?
+    // Gemini says they will queue. No mention in the data sheet. Diagram seems to suggest otherwise...
+    // TODO: is possible, switch to TRIG1SRC = 0b11 where it is automatic, and use dma/interrupts to capture
+
+    AD1CONbits.ON = 1; // enable
+    while(AD1CONbits.ADRDY == 0);
+}
+
+void configurePinMappings() {
+    // configure pin mappings (PPS is for digital only)
+    
+    RPCONbits.IOLOCK = 0; // unlock pin assignments
+
+    // SPI1: SCK(in)=BCLK=RC3=RP36, SS(in)=LRCLK=RC4=RP37, SDI(in)=RD0=RP49, SDO(out)=RC0=RP33
+    RPINR10bits.SCK1R = 36;
+    RPINR10bits.SS1R = 37;
+    RPINR10bits.SDI1R = 49;
+    RPOR8bits.RP33R = _RPOUT_SDO1;
+
+    // SPI2: SCK(out)=RD1(out)=RP50, MOSI(out)=RD2=RP51, SS(out)=RD3=RP52
+    RPOR12bits.RP50R = _RPOUT_SCK2;
+    RPOR12bits.RP51R = _RPOUT_SDO2;
+    RPOR12bits.RP52R = _RPOUT_SS2;
+    
+    // REFO1=RC2=RP35(out)
+    RPOR8bits.RP35R = _RPOUT_REFO1;
+
+    RPCONbits.IOLOCK = 1; // write assignments and re-lock
+}
+
+void configureDMA() {
+    // NOTE: hardware ping-pong mode would be ideal but there are bugs; confirm it
+    // works first or use software double-buffering
+    // https://ww1.microchip.com/downloads/aemDocuments/documents/MCU16/ProductDocuments/Errata/dsPIC33AK128MC106-Family-Silicon-Errata-and-Data-Sheet-Clarification-DS80001139.pdf
+
+    // ping-pong mode operates in fixed pairs of channels (0+1, 2+3, etc),
+    // each one re-enabling the other after transfer
+
+    // instead of ping-pong mode, could make buffers and DMA transfer 2x as long, and use the 
+    // complete and half-way interrupts to tell which half of the buffer is safe to operate on.
+    // Or at the start of each interrupt, just flip new DMA addresses.
+
+    DMACONbits.ON = 0; // disable
+    DMACONbits.PRIORITY = 0; // fixed priority, always give priority to lowest channel
+    // TODO: set limits of DMA addresses appropriately
+    // DMAHIGH=0x5000;
+    // DMALOW=0x0000;
+
+    // ch1=audio Rx
+    DMA0SRC = (uint32_t) &SPI1BUF; // read from SPI register
+    DMA0DST = (uint32_t) &audioInBuffer; // write to audio buffer
+    DMA0CNT = AUDIO_BLOCK_SIZE * 2; // repeat block-size times
+    DMA0CHbits.SAMODE = 0; // do not increment source address
+    DMA0CHbits.DAMODE = 1; // do increment dest address
+    DMA0CHbits.TRMODE = 0b01; // repeated one-shot mode (repeats every CNT triggers)
+    DMA0CHbits.RELOADS = 0; // do not reload src address (static anyway)
+    DMA0CHbits.RELOADD = 1; // re-load the destination address at restart
+    // .PPEN = 1; // enable ping-pong mode
+    DMA0CHbits.SIZE = 0b10; // 32-bit transfers
+    // TODO: interrupt on complete
+    // DMA0CHbits.DONEEN=1
+    DMA0SEL = 0x06; // SPI1RX
+
+    DMA0CHbits.CHEN = 1; // enable channel
+
+    // ch3=audio Tx
+    DMA3SRC = (uint32_t) &audioOutBuffer; // read from audio buffer
+    DMA3DST = (uint32_t) &SPI1BUF; // write to SPI register
+    DMA3CNT = AUDIO_BLOCK_SIZE * 2; // repeat block-size times
+    DMA3CHbits.SAMODE = 1; // do increment source address
+    DMA3CHbits.DAMODE = 0; // do not increment dest address
+    DMA3CHbits.TRMODE = 0b01; // repeated one-shot mode (repeats every CNT triggers)
+    DMA3CHbits.RELOADS = 1; //  re-load the src address at restart
+    DMA3CHbits.RELOADD = 0; // do not reload dest address (static anyway)
+    // .PPEN = 1; // enable ping-pong mode
+    DMA3CHbits.SIZE = 0b10; // 32-bit transfers
+    DMA3SEL = 0x06; // SPI1RX
+
+    DMA3CHbits.CHEN = 1; // enable channel
+
+    // TODO: bit manipulation -- automatic fp conversion?
+    // {[DMABUF XOR DMAINV] AND ~DMACLR} OR DMASET
+    // (int32_t)(((val & 0x00FFFFFF) ^ 0x00800000) - 0x00800000)
+
+    // ch4=ADC ??
+
+    DMACONbits.ON = 1; // enable DMA
+}
+
+void configureCodec() {
+    // run codec in host mode, with syncronized clocks (CLK1), at 512x fs
+    // i2s mode with fs=48kHz
+    codec.configureDAC(AUDIO_MODE_MASTER_512, AUDIO_FMT_I2S, true,
+        false, false, false, DEEMPH_FREQ_48, true);
+    codec.configureADC(AUDIO_MODE_MASTER_512, AUDIO_FMT_I2S, false, false, false);
+    codec.enable();
 }

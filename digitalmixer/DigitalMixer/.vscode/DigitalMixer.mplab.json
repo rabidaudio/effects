@@ -16,10 +16,16 @@
                 }
             ],
             "fileSet": "default",
-            "toolchain": "default-XC-DSC"
+            "toolchain": "default-XC-DSC",
+            "userVariables": "default-uservariables"
         }
     ],
     "propertyGroups": [
+        {
+            "name": "default-uservariables",
+            "type": "uservariables",
+            "properties": {}
+        },
         {
             "name": "default-XC-DSC",
             "type": "toolchain",
