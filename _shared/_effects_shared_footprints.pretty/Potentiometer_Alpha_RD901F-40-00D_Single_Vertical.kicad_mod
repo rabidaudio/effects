@@ -299,7 +299,7 @@
 			(xyz 0 0 0)
 		)
 	)
-	(model "${KIPRJMOD}/../../_shared/LIB_RD901F-40-15F-B10K-00DL1/RD901F-40-15F-B10K-00DL1/3D/RD901F-40-15F-B10K-00DL1.stp"
+	(model "${KIPRJMOD}/../_shared/LIB_RD901F-40-15F-B10K-00DL1/RD901F-40-15F-B10K-00DL1/3D/RD901F-40-15F-B10K-00DL1.stp"
 		(offset
 			(xyz 7.5 -2.5 0)
 		)

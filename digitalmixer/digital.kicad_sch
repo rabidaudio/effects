@@ -2461,6 +2461,16 @@
 		)
 		(uuid "1e54dd40-4171-4d68-87a3-678269131f59")
 	)
+	(text "TODO: 128k flash is probably overkill"
+		(exclude_from_sim no)
+		(at 34.29 135.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "23117972-c639-4660-803b-3c5cfba18e82")
+	)
 	(text "external oscilator may be preferred\nfor accurate timing"
 		(exclude_from_sim no)
 		(at 123.19 102.87 0)
@@ -2482,19 +2492,30 @@
 		)
 		(uuid "333f4c20-2c35-4e3b-9a77-f82ae19036f5")
 	)
-	(text "required"
+	(text "TODO: could AND these?\ncould keep codec reset\nuntil both plugged"
 		(exclude_from_sim no)
-		(at 127 73.66 0)
+		(at 170.18 77.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "357fc279-1660-4642-8e40-ada05a49adb7")
+	)
+	(text "TODO: if not room for pin,\ncould be long press footsw"
+		(exclude_from_sim no)
+		(at 170.18 85.09 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
-		(uuid "64dcaeac-05e8-4ec8-bac1-aca3f1d215dd")
+		(uuid "5adbd3a9-89ee-4b59-898b-d771701a9aac")
 	)
 	(text "SPI mode"
 		(exclude_from_sim no)
-		(at 224.79 96.52 0)
+		(at 227.33 97.79 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2504,11 +2525,12 @@
 	)
 	(text "TODO: could we drop this pin?"
 		(exclude_from_sim no)
-		(at 148.59 107.95 0)
+		(at 134.62 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "730e31a3-8b62-409d-9e0a-fa163bad4672")
 	)
@@ -2531,6 +2553,16 @@
 			)
 		)
 		(uuid "815203ba-c810-4f90-a25f-8b9e46a4ef7e")
+	)
+	(text "TODO: separate nets?"
+		(exclude_from_sim no)
+		(at 242.57 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "86107086-ec0d-417a-bbcc-218a9bfe6e52")
 	)
 	(text "I2S1: IN/RECV"
 		(exclude_from_sim no)
@@ -2624,15 +2656,15 @@
 		)
 		(uuid "d0fba292-5fcf-46b6-9e15-2c5970d615b2")
 	)
-	(text "TODO: could use for signal detection LEDs"
+	(text "~85ms fade in"
 		(exclude_from_sim no)
-		(at 276.86 110.49 0)
+		(at 214.63 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
-		(uuid "e97a2d1d-7b8b-4e0f-a378-570dba06353f")
+		(uuid "df6987ef-0c64-42f7-af17-6f869e97399f")
 	)
 	(text "REFO pin"
 		(exclude_from_sim no)
@@ -2860,7 +2892,7 @@
 		(uuid "949b1960-cfc0-450b-8d93-d91fd1b522ec")
 	)
 	(no_connect
-		(at 148.59 88.9)
+		(at 124.46 74.93)
 		(uuid "a7e182a5-d674-4369-946a-b3df1ce73200")
 	)
 	(no_connect
@@ -3350,6 +3382,16 @@
 			(type default)
 		)
 		(uuid "3c1db08b-3dc5-47ca-94b5-1d7b57953de0")
+	)
+	(wire
+		(pts
+			(xy 222.25 96.52) (xy 229.87 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ccc9c77-d1f8-4c80-9b1c-2136f028dce7")
 	)
 	(wire
 		(pts
@@ -4043,6 +4085,16 @@
 	)
 	(wire
 		(pts
+			(xy 222.25 99.06) (xy 222.25 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7dab3f5-f3fd-49c5-8385-413915e5306d")
+	)
+	(wire
+		(pts
 			(xy 85.09 130.81) (xy 85.09 133.35)
 		)
 		(stroke
@@ -4433,7 +4485,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 96.52) (xy 229.87 96.52)
+			(xy 222.25 99.06) (xy 220.98 99.06)
 		)
 		(stroke
 			(width 0)
@@ -14481,7 +14533,7 @@
 	)
 	(global_label "PWM_LED_G"
 		(shape input)
-		(at 148.59 88.9 0)
+		(at 124.46 74.93 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -14491,7 +14543,7 @@
 		)
 		(uuid "e69ffab7-6aba-4669-a465-e60d20725ac6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.4003 88.9 0)
+			(at 138.2703 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14503,7 +14555,7 @@
 	)
 	(global_label "DI_IN_SEND_DETECT"
 		(shape input)
-		(at 146.05 76.2 0)
+		(at 147.32 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -14513,7 +14565,7 @@
 		)
 		(uuid "eeeb49da-5da7-47d4-bdaf-0687ce81cbd9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 167.4803 76.2 0)
+			(at 168.7503 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17578,16 +17630,15 @@
 	)
 	(symbol
 		(lib_id "power:VDD")
-		(at 204.47 96.52 0)
+		(at 220.98 99.06 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "fe86e154-d63e-4f09-b0ee-0bf2685e9b94")
 		(property "Reference" "#PWR030"
-			(at 204.47 100.33 0)
+			(at 224.79 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17596,7 +17647,7 @@
 			)
 		)
 		(property "Value" "VDD"
-			(at 204.47 91.44 0)
+			(at 215.9 99.06 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17604,7 +17655,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 204.47 96.52 0)
+			(at 220.98 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17613,7 +17664,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 204.47 96.52 0)
+			(at 220.98 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17622,7 +17673,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VDD\""
-			(at 204.47 96.52 0)
+			(at 220.98 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
